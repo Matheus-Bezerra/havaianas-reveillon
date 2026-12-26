@@ -6,7 +6,7 @@ ANO NOVO → tira-estilingue e fogos → amanhecer com "Quero a minha" → pares
 
 ## Andamento
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
-- [ ] F0 · Setup
+- [x] F0 · Setup
 - [ ] F1 · Imagens
 - [ ] F2 · Teste do chinelo 3D
 - [ ] F3 · Hero: desvirar o chinelo

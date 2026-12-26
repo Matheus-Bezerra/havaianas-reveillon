@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dk (@media (width >= 900px));
+@custom-variant hover-mouse (@media (hover: hover) and (pointer: fine));
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-on: var(--on);
+
+  --font-display: var(--font-bagel), "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+@theme {
+  --color-night: #07162b;
+  --color-sea: #0d2a4a;
+  --color-sand: #e9d3a8;
+  --color-foam: #f7f3e8;
+  --color-brand: #d7001f;
+
+  --breakpoint-dk: 56.25rem;
+
+  --text-display: clamp(3rem, 9vw, 8rem);
+  --text-title: clamp(2.25rem, 5vw, 4.5rem);
+  --text-lead: 1.125rem;
+
+  --leading-display: 0.95;
+
+  --radius-pill: 999px;
+
+  --spacing-gutter: 20px;
+  --spacing-gutter-dk: 4vw;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --gutter: var(--spacing-gutter);
+}
+
+@media (width >= 900px) {
+  :root {
+    --gutter: var(--spacing-gutter-dk);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
