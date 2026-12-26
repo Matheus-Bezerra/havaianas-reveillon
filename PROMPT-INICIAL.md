@@ -1,0 +1,54 @@
+Leia o CLAUDE.md antes de tudo. Experiência conceitual "Havaianas Réveillon" para o meu portfólio, em fases (F0 a F8).
+Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance sem meu ok.
+
+**História:** o chinelo cai virado sobre ANO VELHO → a pessoa desvira → a onda apaga tudo e traz 4 pares → 7 ondas escrevem
+ANO NOVO → tira-estilingue e fogos → amanhecer com "Quero a minha" → pares fincados na areia → rodapé.
+
+## Andamento
+Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
+- [x] F0 · Setup
+- [ ] F1 · Imagens
+- [ ] F2 · Teste do chinelo 3D
+- [ ] F3 · Hero: desvirar o chinelo
+- [ ] F4 · Escolha na correnteza
+- [ ] F5 · As 7 ondas
+- [ ] F6 · Fogos e amanhecer
+- [ ] F7 · Pares para a virada
+- [ ] F8 · Rodapé e acabamento
+
+## F0 · Setup
+Next.js + TypeScript + Tailwind v4 + GSAP + Lenis + Three.js/React Three Fiber, com pnpm. Fontes, cores e dados tipados.
+
+## F1 · Imagens
+Fotos oficiais por script, recortes e CREDITS.md. O Codex limpa o chinelo de Matheus a partir de 3 fotos (de cima, sola e
+calcanhar), sem mão, fundo, sujeira ou desgaste. Aprovação antes de entrar.
+
+## F2 · Teste do chinelo 3D
+Só o chinelo girando na tela, para avaliar realismo e fluidez no celular. Se não convencer ou travar, passa a ser foto em
+camadas com giro em perspectiva. A história não muda.
+
+## F3 · Hero (a peça principal do reel)
+1. Abre com o chinelo cobrindo o quadro inteiro, na emenda com o vídeo. Ele bate na tela, espalha areia e cai virado sobre
+   ANO VELHO, escrito na areia.
+2. "Chinelo virado, não!" A pessoa desvira com dedo, mouse ou teclado; ele resiste, gira e dá a chinelada.
+3. "Desvira que o ano vira." A onda apaga ANO VELHO. Toques na areia deixam a marca da sola até a água chegar.
+
+## F4 · Escolha na correnteza
+Os 4 pares boiam no mar. Mexer na água faz a correnteza trazer o par até a areia. No teclado, escolha direta.
+
+## F5 · As 7 ondas
+Segurar agacha, soltar pula. Cada onda deixa uma letra de A-N-O-N-O-V-O na areia. Errar só molha; ninguém perde.
+
+## F6 · Fogos e amanhecer
+A tira vira estilingue: puxar e soltar lança os fogos na cor escolhida, refletidos na areia molhada. Depois amanhece, com o
+par escolhido e "Quero a minha", que abre a página oficial daquele par.
+
+## F7 · Pares para a virada
+Praia de dia, com chinelos fincados em pé na areia. Tocar em um solta, gira e mostra nome, cor e link oficial. As 4 cores da
+Top e alguns modelos da página oficial de Ano Novo. Sem preços. Primeira a ser simplificada se o prazo apertar.
+
+## F8 · Rodapé e acabamento
+Aviso de conceito, link oficial e crédito. Celular, acessibilidade, desempenho, imagem de compartilhamento e roteiro do reel.
+
+## Prazo
+Site aprovado até 29/12/2026, com o dia 30 livre para gravar e postar. Se apertar, simplificar F7 e F4, nunca a hero.
