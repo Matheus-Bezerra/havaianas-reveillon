@@ -77,4 +77,5 @@ export type PairImageId =
   | "brasil-logo-branco"
   | "brasil-logo-amarelo-pop"
   | "top-vermelho-apache"
-  | "brasil-logo-verde";
+  | "brasil-logo-verde"
+  | "surfer-coast-novo-grafite";
