@@ -5,7 +5,7 @@ export const PRODUCTS = [
   {
     id: "brasil-logo-azul",
     name: "Chinelo Havaianas Brasil Logo",
-    color: "Azul",
+    color: "Azul Naval",
     page: `${STORE}/products/chinelo-havaianas-brasil-logo-4110850-2711`,
     url: `${FILES}/4110850-brasil-logo-2711-0_a72664d2-aa68-489b-9e3a-0aa0e613ea62.jpg`,
     cut: { whiteFrom: 243, minHole: 700, soften: 2 },
