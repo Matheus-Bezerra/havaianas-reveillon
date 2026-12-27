@@ -25,3 +25,14 @@ Chinelo da hero: Top Max Comfort cinza com logo laranja, de Matheus Bezerra. Ger
 | chinelo/chinelo-cima | De cima | Foto oficial de top-max-comfort-branco, recolorida por IA com as cores do chinelo real |
 | chinelo/chinelo-sola | Sola | Gerada por IA a partir de foto do chinelo real e de foto de loja do mesmo modelo, usada só como referência |
 | chinelo/chinelo-calcanhar | Calcanhar | Gerada por IA a partir de fotos do chinelo real e da foto oficial do modelo branco |
+
+### Texturas do chinelo 3D
+
+Feitas por `pnpm images:slipper` a partir das vistas de cima e da sola acima. A parte da palmilha escondida pela tira é
+reconstruída com trechos da própria imagem, e o relevo é estimado pela luz da foto.
+
+| Arquivo | Base |
+|---|---|
+| chinelo/3d/palmilha e palmilha-relevo | chinelo-cima |
+| chinelo/3d/tira e tira-relevo | chinelo-cima |
+| chinelo/3d/sola e sola-relevo | chinelo-sola |

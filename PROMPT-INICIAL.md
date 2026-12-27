@@ -8,7 +8,7 @@ ANO NOVO → tira-estilingue e fogos → amanhecer com "Quero a minha" → pares
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
-- [ ] F2 · Teste do chinelo 3D
+- [x] F2 · Teste do chinelo 3D
 - [ ] F3 · Hero: desvirar o chinelo
 - [ ] F4 · Escolha na correnteza
 - [ ] F5 · As 7 ondas
@@ -49,6 +49,3 @@ Top e alguns modelos da página oficial de Ano Novo. Sem preços. Primeira a ser
 
 ## F8 · Rodapé e acabamento
 Aviso de conceito, link oficial e crédito. Celular, acessibilidade, desempenho, imagem de compartilhamento e roteiro do reel.
-
-## Prazo
-Site aprovado até 29/12/2026, com o dia 30 livre para gravar e postar. Se apertar, simplificar F7 e F4, nunca a hero.
