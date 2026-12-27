@@ -13,6 +13,62 @@
 
   --font-display: var(--font-bagel), "Arial Rounded MT Bold", system-ui, sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --animate-drop-in: drop-in 0.75s linear 0.35s backwards;
+  --animate-beg: beg 1.3s ease-in-out 0.9s infinite;
+  --animate-logo-in: logo-in 0.7s var(--ease-out-expo) backwards;
+  --animate-rise-in: rise-in 0.8s var(--ease-out-expo) calc(250ms + var(--i) * 150ms) backwards;
+  --animate-rain-in: rain-in 0.95s cubic-bezier(0.3, 1.35, 0.5, 1) calc(300ms + var(--i) * 90ms)
+    backwards;
+
+  @keyframes drop-in {
+    from {
+      transform: translateY(-85%) rotate(40deg);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    }
+    70% {
+      transform: none;
+    }
+    82% {
+      transform: translateY(-2.5%) rotate(-3deg);
+    }
+  }
+  @keyframes beg {
+    0%,
+    55%,
+    100% {
+      transform: none;
+    }
+    62% {
+      transform: rotate(-7deg);
+    }
+    70% {
+      transform: rotate(6deg);
+    }
+    78% {
+      transform: rotate(-4deg);
+    }
+    86% {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes logo-in {
+    from {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      transform: translateY(60%);
+      opacity: 0;
+    }
+  }
+  @keyframes rain-in {
+    from {
+      transform: translateY(-150svh) rotate(-200deg);
+    }
+  }
 }
 
 @theme {
@@ -34,6 +90,17 @@
 
   --spacing-gutter: 20px;
   --spacing-gutter-dk: 4vw;
+
+  --animate-float: float 6s ease-in-out infinite alternate;
+
+  @keyframes float {
+    from {
+      transform: translateY(-3%) rotate(-3deg);
+    }
+    to {
+      transform: translateY(3%) rotate(3deg);
+    }
+  }
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);

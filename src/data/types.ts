@@ -69,5 +69,5 @@ export type SlipperScan = {
   };
   holes: readonly (readonly [x: number, y: number, radius: number])[];
   textures: SlipperTextures;
-  colors: { footbed: string; sole: string; strap: string };
+  colors: { footbed: string; sole: string; strap: string; logo: string };
 };

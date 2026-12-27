@@ -1,7 +1,7 @@
 Leia o CLAUDE.md antes de tudo. Experiência conceitual "Havaianas Réveillon" para o meu portfólio, em fases (F0 a F8).
 Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance sem meu ok.
 
-**História:** o chinelo cai virado sobre ANO VELHO → a pessoa desvira → a onda apaga tudo e traz 4 pares → 7 ondas escrevem
+**História:** o chinelo cai virado sobre ANO VELHO → a chinelada desvira → a onda apaga tudo e traz 4 pares → 7 ondas escrevem
 ANO NOVO → tira-estilingue e fogos → amanhecer com "Quero a minha" → pares fincados na areia → rodapé.
 
 ## Andamento
@@ -9,7 +9,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F0 · Setup
 - [x] F1 · Imagens
 - [x] F2 · Teste do chinelo 3D
-- [ ] F3 · Hero: desvirar o chinelo
+- [x] F3 · Hero: desvirar o chinelo
 - [ ] F4 · Escolha na correnteza
 - [ ] F5 · As 7 ondas
 - [ ] F6 · Fogos e amanhecer
@@ -28,10 +28,15 @@ Só o chinelo girando na tela, para avaliar realismo e fluidez no celular. Se n�
 camadas com giro em perspectiva. A história não muda.
 
 ## F3 · Hero (a peça principal do reel)
-1. Abre com o chinelo cobrindo o quadro inteiro, na emenda com o vídeo. Ele bate na tela, espalha areia e cai virado sobre
-   ANO VELHO, escrito na areia.
-2. "Chinelo virado, não!" A pessoa desvira com dedo, mouse ou teclado; ele resiste, gira e dá a chinelada.
-3. "Desvira que o ano vira." A onda apaga ANO VELHO. Toques na areia deixam a marca da sola até a água chegar.
+Animação automática, sem gesto e sem depender da rolagem.
+1. Num fundo vermelho Havaianas, a logo assenta inteira e logo em seguida ANO VELHO sobe e os chinelos coloridos
+   chovem. O chinelo cinza cai já virado e a tela treme.
+   Quem cai é uma imagem do próprio 3D, que balança até o modelo carregar e dar lugar a ele.
+2. "Chinelo virado, não!" Um chinelo amarelo voa e acerta a ponta do virado.
+3. Ele sobe girando quase até o alto da tela. Lá em cima o vermelho explode em amarelo, ANO VELHO vira ANO NOVO e os
+   chinelos coloridos voam. Depois ele desce e pousa desvirado. Logo, chinelo e palavras ficam empilhados, sem se cobrir.
+4. "Desvira que o ano vira." Sem botão; recarregar a página repete.
+A versão na areia ficou guardada no git stash, como referência para a F5. A F5 precisa de outra palavra: ANO NOVO já aparece aqui.
 
 ## F4 · Escolha na correnteza
 Os 4 pares boiam no mar. Mexer na água faz a correnteza trazer o par até a areia. No teclado, escolha direta.

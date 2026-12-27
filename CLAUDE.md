@@ -10,21 +10,27 @@ Ao fim de cada fatia: parar, mostrar o que mudou, propor o commit e esperar meu 
 O checkbox da fatia em PROMPT-INICIAL.md só é marcado ([x]) depois que eu aprovar e pedir o commit; o check entra
 no mesmo commit. Fatia sem minha aprovação continua [ ], mesmo que o código esteja pronto e passando.
 
+## Dúvidas e ideias
+Não tenha medo de me perguntar. Na dúvida, ou para confirmar algo que mude o resultado, pergunte antes, já com uma recomendação.
+O plano das fatias é ponto de partida: sugira ideias melhores quando tiver.
+
 ## Princípio do portfólio
 Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos anteriores:
 - Vero Latte: caixa que abre no scroll, padrão de picolés.
 - Monster: clicar na lata, seletor de 4 latas, "Raio-X" de números, palavra gigante em contorno, catálogo em faixas.
 - Bauducco: laço que se puxa, panettone que se parte, fita arrastável, scroll horizontal com a massa, mesa de produtos, cartão em PNG.
-Aqui as mecânicas novas são: desvirar o chinelo em 3D, chamar o par pela correnteza, pular 7 ondas que escrevem ANO NOVO,
+Aqui as mecânicas novas são: a chinelada que desvira o chinelo em 3D, chamar o par pela correnteza, pular 7 ondas que escrevem ANO NOVO,
 tira que vira estilingue de fogos e pares fincados na areia.
 
 ## Decisões fixas
 - Sem som nenhum, nem botão de som.
 - Nada preso ao calendário: sem ano, data, relógio ou contagem regressiva. A meia-noite é só uma cena.
+- A hero é uma animação automática: a cena se monta, o chinelo cai virado e a chinelada o desvira. Sem gesto e sem botão. A rolagem nunca dispara, completa nem trava nada dela.
 - Textos da hero: "Chinelo virado, não!" e "Desvira que o ano vira".
 - Não usar "pé direito" nem "pé esquerdo". Não copiar a arte em relevo da campanha oficial de Ano Novo.
 - O chinelo da hero é o Top Max Comfort cinza com logo laranja de Matheus, limpo e em bom estado, igual ao real em modelo,
-  cores, logo e desenho da sola. O reel começa com ele na mão e emenda no site.
+  cores, logo e desenho da sola. No reel, ele é jogado, cai virado e o site
+  abre com ele na mesma posição.
 - Significados: branco = paz, amarelo = dinheiro, vermelho = paixão, verde = esperança.
 - A compra acontece só no site oficial. Sem preços aqui.
 
