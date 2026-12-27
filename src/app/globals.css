@@ -93,6 +93,17 @@
 
   --animate-float: float 6s ease-in-out infinite alternate;
 
+  --animate-tide: tide 4.5s ease-in-out infinite alternate;
+
+  @keyframes tide {
+    from {
+      transform: translateY(-14px);
+    }
+    to {
+      transform: translateY(10px);
+    }
+  }
+
   --animate-swell: swell 5s linear infinite;
 
   @keyframes swell {
