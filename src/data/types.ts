@@ -35,3 +35,39 @@ export type HeroImages = {
   sole: ImageAsset;
   heel: ImageAsset;
 };
+
+export type OutlineRow = readonly [y: number, left: number, right: number];
+
+export type StrapStation = readonly [
+  frontX: number,
+  frontY: number,
+  frontZ: number,
+  backX: number,
+  backY: number,
+  backZ: number,
+  thickness: number,
+];
+
+export type SlipperTextures = {
+  footbed: string;
+  footbedNormal: string;
+  sole: string;
+  soleNormal: string;
+  strap: string;
+  strapNormal: string;
+};
+
+export type SlipperScan = {
+  width: number;
+  height: number;
+  outline: readonly OutlineRow[];
+  strap: {
+    left: readonly StrapStation[];
+    right: readonly StrapStation[];
+    crotch: number;
+    plain: readonly [x: number, y: number];
+  };
+  holes: readonly (readonly [x: number, y: number, radius: number])[];
+  textures: SlipperTextures;
+  colors: { footbed: string; sole: string; strap: string };
+};
