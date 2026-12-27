@@ -12,7 +12,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F2 · Teste do chinelo 3D
 - [x] F3 · Hero: desvirar o chinelo
 - [x] F4 · Chinelos andando
-- [ ] F5 · Pares para a virada
+- [x] F5 · Pares para a virada
 - [ ] F6 · Fogos e amanhecer
 - [ ] F7 · As 7 ondas
 - [ ] F8 · Rodapé e acabamento
@@ -47,11 +47,12 @@ com a borda ondulada. Também dá para arrastar para o lado. Sem bolinhas nem mi
 A água em shader ficou em src/components/sea para a F7; a primeira versão está em assets/referencia/f4-mar-original.tar.gz.
 
 ## F5 · Pares para a virada
-Praia de dia, com chinelos fincados em pé na areia, fundo chapado e sombra longa. Tocar em um par faz ele saltar da areia,
-girar e mostrar nome, cor e "Quero a minha", com o link oficial. Todos os pares visíveis de uma vez. Sem preços.
+Golzinho de chinelo: praia de dia, com 6 pares fincados em pé na areia, fundo chapado e sombra longa. Cada par é uma trave.
+Tocar em um par faz a bola rolar e passar no meio; o par salta da areia, gira e pousa numa canga nas cores dele, com nome, cor
+e "Quero a minha", que abre a página oficial. Tocar na areia finca o par de volta. Todos os pares visíveis de uma vez. Sem preços.
+"Ver mais no site oficial" leva à página das originais.
 Um único botão pequeno no canto, com um chinelinho e "Todos os pares", aparece só depois da hero e leva até esta seção.
 Sem bolinhas nem miniaturas.
-Antes de usar os pares que ainda não aparecem no site, conferir nome e link no site oficial, com data de consulta.
 
 ## F6 · Fogos e amanhecer
 A tira vira estilingue: puxar e soltar lança os fogos, refletidos na areia molhada. Depois amanhece. O "Quero a minha" já aparece na F4 e não se repete aqui.
