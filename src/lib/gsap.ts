@@ -14,4 +14,3 @@ export const MQ = {
 } as const;
 
 export { gsap, ScrollTrigger, useGSAP };
-if (typeof window !== "undefined") (window as unknown as { __g: typeof gsap }).__g = gsap;

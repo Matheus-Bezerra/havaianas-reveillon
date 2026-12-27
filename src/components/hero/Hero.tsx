@@ -28,6 +28,7 @@ export function Hero() {
   const [actor] = useState(() => createActor());
   const [side, setSide] = useState<HeroSide>("before");
   const [ready, setReady] = useState(false);
+  const [resting, setResting] = useState(false);
   const inView = useInView(stage);
   const reduced = usePrefersReducedMotion();
   const webgl = useWebGL();
@@ -41,11 +42,12 @@ export function Hero() {
 
   useEffect(() => {
     if (still || !webgl || !stage.current) return;
-    const current = new HeroDirector(stage.current, actor, setSide);
+    const current = new HeroDirector(stage.current, actor, setSide, () => setResting(true));
     director.current = current;
     return () => {
       current.destroy();
       director.current = null;
+      setResting(false);
     };
   }, [still, webgl, actor]);
 
@@ -58,7 +60,8 @@ export function Hero() {
   return (
     <section
       ref={stage}
-      className="relative h-svh overflow-clip bg-bg text-fg"
+      data-offscreen={inView ? undefined : ""}
+      className="relative h-svh overflow-clip bg-bg text-fg data-offscreen:**:[animation-play-state:paused]"
       style={themeStyle(SIDE_THEMES[side])}
     >
       <div data-hero="shaker" className="absolute inset-0">
@@ -84,6 +87,7 @@ export function Hero() {
                 side={side}
                 actor={actor}
                 still={still}
+                resting={resting}
                 active={inView}
                 onReady={handleReady}
               />

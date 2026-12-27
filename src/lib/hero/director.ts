@@ -10,6 +10,7 @@ const BURST = { seconds: 0.75, lead: 0.07, x: 0.5, y: 0.3, reach: 2 } as const;
 const PARALLAX = { back: 14, front: 34 } as const;
 const HIT_AT = 0.8;
 const SETTLE = 0.14;
+const STILL_ENOUGH = 0.0005;
 const FLIGHT = { seconds: 1.7, hang: 0.45, approach: 0.6, reveal: 0.45 } as const;
 const STRIKER = {
   wide: { center: 0.45, slipper: 0.54, size: 0.6 },
@@ -23,6 +24,7 @@ export class HeroDirector {
   private readonly pointer = { x: 0, y: 0 };
   private readonly drift = { x: 0, y: 0 };
   private readonly find: (name: string) => HTMLElement[];
+  private readonly layers: readonly { element: HTMLElement; far: number }[];
   private readonly context = gsap.context(() => undefined);
   private destroyed = false;
 
@@ -30,8 +32,12 @@ export class HeroDirector {
     private readonly root: HTMLElement,
     private readonly actor: Actor,
     private readonly onSide: (side: HeroSide) => void,
+    private readonly onRest: () => void,
   ) {
     this.find = (name) => [...root.querySelectorAll<HTMLElement>(`[data-hero="${name}"]`)];
+    this.layers = (["back", "front"] as const).flatMap((depth) =>
+      this.find(`flyers-${depth}`).map((element) => ({ element, far: PARALLAX[depth] })),
+    );
     Object.assign(this.actor, { turn: 0, lift: 0, twist: 0, bend: 0 });
     this.measure();
     window.addEventListener("resize", this.measure);
@@ -92,14 +98,13 @@ export class HeroDirector {
   };
 
   private readonly tick = (): void => {
-    this.drift.x += (this.pointer.x - this.drift.x) * 0.06;
-    this.drift.y += (this.pointer.y - this.drift.y) * 0.06;
-    for (const depth of ["back", "front"] as const) {
-      const x = -this.drift.x * PARALLAX[depth];
-      const y = -this.drift.y * PARALLAX[depth];
-      for (const layer of this.find(`flyers-${depth}`)) {
-        layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      }
+    const gapX = this.pointer.x - this.drift.x;
+    const gapY = this.pointer.y - this.drift.y;
+    if (Math.abs(gapX) < STILL_ENOUGH && Math.abs(gapY) < STILL_ENOUGH) return;
+    this.drift.x += gapX * 0.06;
+    this.drift.y += gapY * 0.06;
+    for (const { element, far } of this.layers) {
+      element.style.transform = `translate3d(${-this.drift.x * far}px, ${-this.drift.y * far}px, 0)`;
     }
   };
 
@@ -194,7 +199,7 @@ export class HeroDirector {
     this.slam();
     this.context.add(() => {
       gsap
-        .timeline()
+        .timeline({ onComplete: this.onRest })
         .to(actor.pose, { z: -0.3, duration: 0.1, ease: "power2.out" })
         .to(actor.pose, { z: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" });
     });
@@ -269,7 +274,7 @@ export class HeroDirector {
           },
           0,
         )
-        .set(this.find("flyer-before"), { opacity: 0 }, 0.6)
+        .set(this.find("flyer-before"), { display: "none" }, 0.6)
         .fromTo(
           this.find("flyer-after"),
           {

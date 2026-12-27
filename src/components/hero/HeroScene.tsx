@@ -85,12 +85,13 @@ type HeroSceneProps = {
   side: HeroSide;
   actor: Actor;
   still: boolean;
+  resting: boolean;
   active: boolean;
   onReady: () => void;
 };
 
-export function HeroScene({ side, actor, still, active, onReady }: HeroSceneProps) {
-  const playing = still ? "demand" : "always";
+export function HeroScene({ side, actor, still, resting, active, onReady }: HeroSceneProps) {
+  const playing = still || resting ? "demand" : "always";
   return (
     <Canvas
       camera={{ fov: FIELD_OF_VIEW, near: 0.05, far: 30 }}
