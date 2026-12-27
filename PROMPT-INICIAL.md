@@ -49,6 +49,3 @@ Top e alguns modelos da página oficial de Ano Novo. Sem preços. Primeira a ser
 
 ## F8 · Rodapé e acabamento
 Aviso de conceito, link oficial e crédito. Celular, acessibilidade, desempenho, imagem de compartilhamento e roteiro do reel.
-
-## Prazo
-Site aprovado até 29/12/2026, com o dia 30 livre para gravar e postar. Se apertar, simplificar F7 e F4, nunca a hero.
