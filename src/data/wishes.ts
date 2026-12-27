@@ -22,7 +22,7 @@ export const WISHES: readonly Wish[] = [
     colorName: "Amarelo Pop",
     href: `${PRODUCT_URL}1740`,
     verifiedAt: VERIFIED_AT,
-    color: "#F6C21C",
+    color: "#F8B22C",
     on: "#07162B",
   },
   {
@@ -42,7 +42,7 @@ export const WISHES: readonly Wish[] = [
     colorName: "Verde Pátria",
     href: `${PRODUCT_URL}2703`,
     verifiedAt: VERIFIED_AT,
-    color: "#0A7A43",
+    color: "#217C3E",
     on: "#FFFFFF",
   },
 ];

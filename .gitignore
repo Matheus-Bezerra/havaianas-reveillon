@@ -48,3 +48,7 @@ next-env.d.ts
 
 # logs de geração das imagens
 assets/*.txt
+
+# fotos pessoais do chinelo ficam fora; só entram as três vistas limpas
+/assets/originais/*
+!/assets/originais/chinelo-*.png
