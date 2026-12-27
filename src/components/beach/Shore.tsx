@@ -7,9 +7,9 @@ const LAYERS = [
   { fill: "var(--water)", y: -8 },
 ] as const;
 
-export function Shore() {
+export function Shore({ className = "top-0 h-[29%]" }: { className?: string }) {
   return (
-    <div data-beach="sea" aria-hidden className="absolute inset-x-0 top-0 h-[29%] bg-(--water)">
+    <div data-beach="sea" aria-hidden className={`absolute inset-x-0 bg-(--water) ${className}`}>
       <div className="absolute inset-x-0 top-[calc(100%-18px)] h-[70px] motion-safe:animate-tide">
         <svg
           viewBox={`0 0 ${CREST_WIDTH} 70`}

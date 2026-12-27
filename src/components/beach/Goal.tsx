@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { BeachPair } from "@/data/beach";
 import { HERO_IMAGES, PAIR_IMAGES } from "@/data/images";
 import { BURIED, FOOT_RATIO, planted, SHADOW_SHAPES, SIDES, SOLE_SHAPES } from "@/lib/beach/goal";
+import { Mound } from "./Mound";
 
 const GROUND = `${(1 - BURIED) * 100}%`;
 
@@ -103,26 +104,14 @@ export function Goal({ pair, hot }: { pair: BeachPair; hot: boolean }) {
         </div>
       </div>
       {SIDES.map((side) => (
-        <svg
+        <Mound
           key={side}
-          data-beach="mound"
-          viewBox="0 0 100 30"
-          className="absolute overflow-visible"
           style={{
             width: "calc(var(--size) * 0.56)",
             left: `calc(var(--size) * ${planted(side, 100).x / 100 - 0.28})`,
             top: "calc(var(--size) * -0.045)",
           }}
-        >
-          <path
-            d="M0 22 C10 6 24 12 34 7 S58 9 68 5 S92 8 100 22 C84 32 16 32 0 22Z"
-            fill="var(--shade)"
-          />
-          <path
-            d="M3 20 C12 7 25 13 35 9 S57 11 67 7 S88 9 94 19 C78 27 18 27 3 20Z"
-            fill="var(--mound)"
-          />
-        </svg>
+        />
       ))}
     </div>
   );

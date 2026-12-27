@@ -22,8 +22,8 @@ Um chinelo virado que todo brasileiro quer desvirar. O gesto vira o ano, e as 7 
 
 ## Operating Context
 
-O visitante chega pelo reel, desvira o chinelo, passa pelos pares andando, um desejo por tela, pula as 7 ondas, lança os fogos, vê os pares na praia de
-dia e segue para o site oficial. Sem som.
+O visitante chega pelo reel, desvira o chinelo, passa pelos pares andando, um desejo por tela, vê os pares na praia de dia, lança os
+4 desejos em fogos com o estilingue de chinelo, vê o dia amanhecer e segue para o site oficial. Sem som.
 
 ## Capabilities and Constraints
 
