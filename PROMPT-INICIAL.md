@@ -2,10 +2,11 @@ Leia o CLAUDE.md antes de tudo. Experiência conceitual "Havaianas Réveillon" p
 Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance sem meu ok.
 
 **História:** o chinelo cai virado sobre ANO VELHO → a chinelada desvira → 4 pares passam andando, um desejo por tela, com "Quero a minha" → 7 ondas escrevem
-ANO NOVO → tira-estilingue e fogos → amanhecer → pares fincados na areia → rodapé.
+ANO NOVO → pares fincados na areia → estilingue de chinelo e fogos → amanhecer → rodapé.
 
 ## Andamento
-A numeração é a ordem de construção. Na página, a ordem continua a da história: as 7 ondas, os fogos e, por último, os pares.
+A numeração é a ordem de construção. Na página, a ordem é a da história: os pares e, por último, os fogos.
+O lugar das 7 ondas (e se elas ainda entram) se decide na F7.
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
@@ -13,7 +14,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F3 · Hero: desvirar o chinelo
 - [x] F4 · Chinelos andando
 - [x] F5 · Pares para a virada
-- [ ] F6 · Fogos e amanhecer
+- [x] F6 · Fogos e amanhecer
 - [ ] F7 · As 7 ondas
 - [ ] F8 · Rodapé e acabamento
 
@@ -55,9 +56,11 @@ Um único botão pequeno no canto, com um chinelinho e "Todos os pares", aparece
 Sem bolinhas nem miniaturas.
 
 ## F6 · Fogos e amanhecer
-A tira vira estilingue: puxar e soltar lança os fogos, refletidos na areia molhada. Depois amanhece. O "Quero a minha" já aparece na F4 e não se repete aqui.
-Ideia a decidir: como na F4 não se escolhe um par, soltar os fogos nas quatro cores dos desejos.
-Ideia a decidir: manter o estilingue e fazer os fogos com a mesma explosão recortada da hero, nas cores dos desejos.
+Estilingue de chinelo: a mesma praia do golzinho, de noite, logo depois dele. O Brasil Logo Branco fica fincado de ponta-cabeça
+e a tira real, esticada, vira o estilingue. Quatro tiros, um por desejo (PAZ, DINHEIRO, PAIXÃO e ESPERANÇA): o chinelinho sobe,
+explode em chinelinhos na cor do desejo e a palavra fica no céu, com reflexo no mar. Também funciona com um toque ou pelo teclado.
+Depois do quarto, o show final e o amanhecer vêm sozinhos: o sol nasce em anéis de cor, com "Bom dia, ano novo!" e "Anoitecer de novo".
+A rolagem nunca trava. O "Quero a minha" já aparece na F4 e não se repete aqui.
 
 ## F7 · As 7 ondas
 Segurar agacha, soltar pula. Cada onda deixa uma letra de A-N-O-N-O-V-O na areia. Errar só molha; ninguém perde.
