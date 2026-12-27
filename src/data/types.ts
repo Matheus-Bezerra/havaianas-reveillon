@@ -18,3 +18,20 @@ export type Wish = {
   color: string;
   on: string;
 };
+
+export type ImageAsset = {
+  src: string;
+  width: number;
+  height: number;
+};
+
+export type PairImages = {
+  pair: ImageAsset;
+  single: ImageAsset;
+};
+
+export type HeroImages = {
+  top: ImageAsset;
+  sole: ImageAsset;
+  heel: ImageAsset;
+};

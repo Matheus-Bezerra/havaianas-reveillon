@@ -1,0 +1,59 @@
+const STORE = "https://havaianas.com.br";
+const FILES = `${STORE}/cdn/shop/files`;
+
+export const PRODUCTS = [
+  {
+    id: "top-branco",
+    name: "Chinelo Havaianas Top",
+    color: "Branco",
+    page: `${STORE}/products/chinelo-havaianas-top-4000029-0001`,
+    url: `${FILES}/4000029-top-0001-0_9b3d2fce-8d29-4003-8c32-63a8852cdaa5.jpg`,
+    cut: { whiteFrom: 243, minHole: 700, soften: 2 },
+  },
+  {
+    id: "top-amarelo-pop",
+    name: "Chinelo Havaianas Top",
+    color: "Amarelo Pop",
+    page: `${STORE}/products/chinelo-havaianas-top-4000029-1740`,
+    url: `${FILES}/4000029-top-1740-0_f7e3bd70-7b75-4091-8a36-ef3650af02e4.jpg`,
+    cut: { whiteFrom: 170, minHole: 100, soften: 1 },
+  },
+  {
+    id: "top-vermelho-apache",
+    name: "Chinelo Havaianas Top",
+    color: "Vermelho Apache",
+    page: `${STORE}/products/chinelo-havaianas-top-4000029-1440`,
+    url: `${FILES}/4000029-1440-top-0.png`,
+  },
+  {
+    id: "top-verde-patria",
+    name: "Chinelo Havaianas Top",
+    color: "Verde Pátria",
+    page: `${STORE}/products/chinelo-havaianas-top-4000029-2703`,
+    url: `${FILES}/4000029-top-2703-0_28bc6d2a-3b26-49a9-8ac5-e21c68e5cb8b.jpg`,
+    cut: { whiteFrom: 170, minHole: 100, soften: 1 },
+  },
+  {
+    id: "top-max-comfort-branco",
+    name: "Chinelo Havaianas Top Max Comfort",
+    color: "Branco",
+    page: `${STORE}/products/chinelo-havaianas-top-max-comfort-4148608_7854`,
+    url: `${FILES}/4148608-7854-top-max-comfort-0.png`,
+  },
+  {
+    id: "top-glow-creme",
+    name: "Chinelo Havaianas Top Glow",
+    color: "Creme",
+    page: `${STORE}/products/chinelo-havaianas-top-glow-4150163_9256`,
+    url: `${FILES}/4150163-9256-top-glow-0.png`,
+  },
+  {
+    id: "surfer-coast-novo-grafite",
+    name: "Chinelo Havaianas Surfer Coast",
+    color: "Novo Grafite",
+    page: `${STORE}/products/chinelo-havaianas-surfer-coast-4150257_0790`,
+    url: `${FILES}/4150257-0790-surfer-coast-0.png`,
+  },
+];
+
+export const HERO_VIEWS = { top: "chinelo-cima", sole: "chinelo-sola", heel: "chinelo-calcanhar" };
