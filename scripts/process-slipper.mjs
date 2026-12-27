@@ -11,16 +11,15 @@ import {
   STRAP_RIGHT,
 } from "./slipper-strap.mjs";
 
-const LOGO_COLOR = "#F0521E";
 const HEIGHT = 1400;
 const TEXTURE = { width: 1024, height: 2048 };
 const OUT_DIR = path.join(PUBLIC_DIR, "chinelo/3d");
 const STRAP_ROWS = { left: [565, 945], right: [525, 930] };
 const RIM = 130;
 const QUIET_RIM = [32, 58];
-const PRINT_FADE = [10.8, 12.8];
-const HEEL_TEXT_FROM = 1035;
-const SIDE_TEXT = { left: 340, right: 420, top: 600, bottom: 900 };
+const PRINT_FADE = [30, 31];
+const HEEL_TEXT_FROM = 1400;
+const SIDE_TEXT = { left: 130, right: 400, top: 660, bottom: 940 };
 const OUTLINE_STEP = 10;
 const PATCH = 10;
 const OUTSIDE = -120;
@@ -311,7 +310,7 @@ const toHex = (color) =>
 
 await mkdir(OUT_DIR, { recursive: true });
 
-const top = await readView(HERO_VIEWS.top);
+const top = await readView(HERO_VIEWS.top, 526);
 const { width, height } = top;
 const flopped = await readView(HERO_VIEWS.sole, width);
 const sole = { ...flopped, data: Buffer.alloc(flopped.data.length) };
@@ -371,7 +370,7 @@ for (let y = 0; y < height; y++) {
 const soleBase = maskedBlur(soleTone, inside, width, height, 6);
 for (let i = 0; i < soleDetail.length; i++)
   soleDetail[i] = inside[i] ? soleTone[i] - soleBase[i] : 0;
-const soleColor = medianColor(sole, inside);
+const soleColor = footbedColor;
 const soleAverage = 0.2126 * soleColor[0] + 0.7152 * soleColor[1] + 0.0722 * soleColor[2];
 const solePaint = tint(
   soleTone.map((value) => value - soleAverage),
@@ -379,12 +378,7 @@ const solePaint = tint(
   1,
 );
 
-const deepStrap = boxBlur(Float32Array.from(strap), width, height, 4);
-const strapSolid = strap.map((value, i) => {
-  if (!value || top.data[i * 4 + 3] < 250) return 0;
-  const orange = top.data[i * 4] - top.data[i * 4 + 2] > 50;
-  return orange || deepStrap[i] > 0.995 || light[i] < 156 ? 1 : 0;
-});
+const strapSolid = strap.map((value, i) => (value && top.data[i * 4 + 3] >= 250 ? 1 : 0));
 const strapCore = Uint8Array.from(
   boxBlur(Float32Array.from(strapSolid), width, height, 1),
   (value) => (value > 0.9 ? 1 : 0),
@@ -474,7 +468,6 @@ export const SLIPPER_SCAN: SlipperScan = ${JSON.stringify({
       footbed: toHex(footbedColor),
       sole: toHex(soleColor),
       strap: toHex(strapColor),
-      logo: LOGO_COLOR,
     },
   })};
 `,

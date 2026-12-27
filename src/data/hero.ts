@@ -3,33 +3,34 @@ export const HERO = {
     title: "Chinelo virado, não!",
     words: ["ANO", "VELHO"],
     action: "Desvirar o chinelo",
-    scene: "Chinelo Havaianas Top Max Comfort cinza virado, com a sola para cima",
+    scene: "Chinelo Havaianas Brasil Logo branco virado, com a sola para cima",
   },
   after: {
     title: "Desvira que o ano vira.",
     words: ["ANO", "NOVO"],
-    scene: "Chinelo Havaianas Top Max Comfort cinza com logo laranja, desvirado",
+    scene: "Chinelo Havaianas Brasil Logo branco com a bandeira do Brasil, desvirado",
   },
 } as const;
 
-export const HERO_STRIKER = "top-amarelo-pop";
+export const HERO_STRIKER = "brasil-logo-amarelo-pop";
 
 export const HERO_STAND_IN = {
   media: "(min-aspect-ratio: 1/1)",
-  wide: { src: "/img/chinelo/duble/largo.webp", width: 1500, height: 1500 },
-  tall: { src: "/img/chinelo/duble/alto.webp", width: 900, height: 1500 },
+  wide: { src: "/img/chinelo/duble/branco-largo.webp", width: 1500, height: 1500 },
+  tall: { src: "/img/chinelo/duble/branco-alto.webp", width: 900, height: 1500 },
 } as const;
 
 export const STUDIO_LIGHT = {
   key: { color: "#FFF8F0", intensity: 1.5 },
-  rim: { color: "#CBDAF2", intensity: 0.9 },
-  room: { floor: "#2A3D55", sky: "#DDE8F7", warm: "#FFF0DC", cool: "#C9D6EA" },
+  rim: { color: "#F4F4F2", intensity: 0.9 },
+  room: { floor: "#8C8A86", sky: "#F1F1EF", warm: "#FFF4E6", cool: "#E6E7E6" },
 } as const;
 
 export type HeroSide = keyof typeof HERO;
 
 type FlyingSlipper = {
-  image: "top-branco" | "top-amarelo-pop" | "top-vermelho-apache" | "top-verde-patria";
+  image:
+    "brasil-logo-azul" | "brasil-logo-amarelo-pop" | "top-vermelho-apache" | "brasil-logo-verde";
   left: string;
   top: string;
   height: number;
@@ -41,7 +42,7 @@ type FlyingSlipper = {
 export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
   before: [
     {
-      image: "top-amarelo-pop",
+      image: "brasil-logo-amarelo-pop",
       left: "-2%",
       top: "-15%",
       height: 34,
@@ -50,7 +51,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       front: false,
     },
     {
-      image: "top-branco",
+      image: "brasil-logo-azul",
       left: "27%",
       top: "-12%",
       height: 26,
@@ -59,7 +60,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       front: false,
     },
     {
-      image: "top-verde-patria",
+      image: "brasil-logo-verde",
       left: "71%",
       top: "-10%",
       height: 32,
@@ -67,9 +68,17 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       blur: 0,
       front: false,
     },
-    { image: "top-branco", left: "93%", top: "36%", height: 32, turn: -152, blur: 0, front: false },
     {
-      image: "top-verde-patria",
+      image: "brasil-logo-azul",
+      left: "93%",
+      top: "36%",
+      height: 32,
+      turn: -152,
+      blur: 0,
+      front: false,
+    },
+    {
+      image: "brasil-logo-verde",
       left: "-4%",
       top: "50%",
       height: 44,
@@ -78,7 +87,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       front: true,
     },
     {
-      image: "top-amarelo-pop",
+      image: "brasil-logo-amarelo-pop",
       left: "87%",
       top: "68%",
       height: 46,
@@ -89,7 +98,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
   ],
   after: [
     {
-      image: "top-verde-patria",
+      image: "brasil-logo-verde",
       left: "-1%",
       top: "-9%",
       height: 30,
@@ -98,7 +107,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       front: false,
     },
     {
-      image: "top-branco",
+      image: "brasil-logo-azul",
       left: "22%",
       top: "-9%",
       height: 24,
@@ -116,7 +125,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       front: false,
     },
     {
-      image: "top-amarelo-pop",
+      image: "brasil-logo-amarelo-pop",
       left: "93%",
       top: "34%",
       height: 34,
@@ -124,7 +133,15 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       blur: 0,
       front: false,
     },
-    { image: "top-branco", left: "88%", top: "66%", height: 46, turn: 34, blur: 2, front: true },
+    {
+      image: "brasil-logo-azul",
+      left: "88%",
+      top: "66%",
+      height: 46,
+      turn: 34,
+      blur: 2,
+      front: true,
+    },
     {
       image: "top-vermelho-apache",
       left: "-3%",
@@ -135,7 +152,7 @@ export const FLYING_SLIPPERS: Record<HeroSide, readonly FlyingSlipper[]> = {
       front: true,
     },
     {
-      image: "top-verde-patria",
+      image: "brasil-logo-verde",
       left: "66%",
       top: "80%",
       height: 26,

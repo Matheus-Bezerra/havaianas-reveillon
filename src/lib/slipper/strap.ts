@@ -5,7 +5,7 @@ import { MeshBuilder } from "./mesh-builder";
 import { toUv, toWorld, UNIT } from "./space";
 
 const STEPS = 5;
-const PRINT_ENDS_AT = 13;
+const PRINT_ENDS_AT = 23;
 const SECTION = 14;
 const PLAIN_UV = toUv(...SLIPPER_SCAN.strap.plain);
 const { smoothstep, lerp } = MathUtils;

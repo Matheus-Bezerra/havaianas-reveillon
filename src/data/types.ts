@@ -17,6 +17,7 @@ export type Wish = {
   verifiedAt: string;
   color: string;
   on: string;
+  image: PairImageId;
 };
 
 export type ImageAsset = {
@@ -33,7 +34,6 @@ export type PairImages = {
 export type HeroImages = {
   top: ImageAsset;
   sole: ImageAsset;
-  heel: ImageAsset;
 };
 
 export type OutlineRow = readonly [y: number, left: number, right: number];
@@ -69,5 +69,12 @@ export type SlipperScan = {
   };
   holes: readonly (readonly [x: number, y: number, radius: number])[];
   textures: SlipperTextures;
-  colors: { footbed: string; sole: string; strap: string; logo: string };
+  colors: { footbed: string; sole: string; strap: string };
 };
+
+export type PairImageId =
+  | "brasil-logo-azul"
+  | "brasil-logo-branco"
+  | "brasil-logo-amarelo-pop"
+  | "top-vermelho-apache"
+  | "brasil-logo-verde";

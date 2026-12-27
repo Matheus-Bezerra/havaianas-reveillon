@@ -15,20 +15,26 @@ Recortes feitos por `pnpm images:process` a partir dos originais baixados por `p
 | top-max-comfort-branco | Chinelo Havaianas Top Max Comfort | Branco | https://havaianas.com.br/products/chinelo-havaianas-top-max-comfort-4148608_7854 | https://havaianas.com.br/cdn/shop/files/4148608-7854-top-max-comfort-0.png | 1400×1400 | 2026-12-26 |
 | top-glow-creme | Chinelo Havaianas Top Glow | Creme | https://havaianas.com.br/products/chinelo-havaianas-top-glow-4150163_9256 | https://havaianas.com.br/cdn/shop/files/4150163-9256-top-glow-0.png | 1400×1400 | 2026-12-26 |
 | surfer-coast-novo-grafite | Chinelo Havaianas Surfer Coast | Novo Grafite | https://havaianas.com.br/products/chinelo-havaianas-surfer-coast-4150257_0790 | https://havaianas.com.br/cdn/shop/files/4150257-0790-surfer-coast-0.png | 1400×1400 | 2026-12-26 |
+| brasil-logo-branco | Chinelo Havaianas Brasil Logo | Branco | https://havaianas.com.br/products/chinelo-havaianas-brasil-logo-4110850-0001 | https://havaianas.com.br/cdn/shop/files/4110850-brasil-logo-0001-0_cdb76ee2-83c9-42ec-a5c2-b1ecfc76095a.jpg | 1079×1080 | 2026-12-27 |
+| brasil-logo-amarelo-pop | Chinelo Havaianas Brasil Logo | Amarelo Pop | https://havaianas.com.br/products/chinelo-havaianas-brasil-logo-4110850-1740 | https://havaianas.com.br/cdn/shop/files/4110850-brasil-logo-1740-0_19ddae3c-b404-42ab-bbea-c47a284e2870.jpg | 1080×1080 | 2026-12-27 |
+| brasil-logo-verde | Chinelo Havaianas Brasil Logo | Verde | https://havaianas.com.br/products/chinelo-havaianas-brasil-logo-4110850_2079 | https://havaianas.com.br/cdn/shop/files/4110850-2079-brasil-logo-0.png | 1400×1400 | 2026-12-27 |
 
 ## Imagens geradas por IA
 
-Chinelo da hero: Top Max Comfort cinza com logo laranja, de Matheus Bezerra. Geradas por IA (Codex) em 2026-12-26, com aprovação de Matheus.
+(nenhuma)
+
+## Chinelo da hero
+
+Havaianas Brasil Logo Branco. Geradas por `pnpm images:hero`.
 
 | Arquivo | Vista | Base |
 |---|---|---|
-| chinelo/chinelo-cima | De cima | Foto oficial de top-max-comfort-branco, recolorida por IA com as cores do chinelo real |
-| chinelo/chinelo-sola | Sola | Gerada por IA a partir de foto do chinelo real e de foto de loja do mesmo modelo, usada só como referência |
-| chinelo/chinelo-calcanhar | Calcanhar | Gerada por IA a partir de fotos do chinelo real e da foto oficial do modelo branco |
+| chinelo/chinelo-cima | De cima | Um pé recortado da foto oficial brasil-logo-branco |
+| chinelo/chinelo-sola | Sola | Desenhada por script sobre o contorno: não há foto oficial da sola, então a textura é ilustrativa |
 
 ### Texturas do chinelo 3D
 
-Feitas por `pnpm images:slipper` a partir das vistas de cima e da sola acima. A parte da palmilha escondida pela tira é
+Feitas por `pnpm images:slipper` a partir das duas vistas acima. A parte da palmilha escondida pela tira é
 reconstruída com trechos da própria imagem, e o relevo é estimado pela luz da foto.
 
 | Arquivo | Base |
@@ -44,6 +50,6 @@ em 2026-12-26 e guardado em `src/data/brand-logo.ts`, sem a assinatura "Original
 
 ## Dublê do chinelo (abertura da hero)
 
-`chinelo/duble/largo.webp` e `chinelo/duble/alto.webp`: capturas do próprio chinelo 3D do site, geradas por
+`chinelo/duble/branco-largo.webp` e `chinelo/duble/branco-alto.webp`: capturas do próprio chinelo 3D do site, geradas por
 `node scripts/render-stand-in.mjs <url do site rodando>`. Gerar de novo sempre que o modelo, a luz ou o
 enquadramento mudarem.

@@ -26,13 +26,21 @@ const WALL: readonly ProfilePoint[] = [
   [-2, 5.6, 0],
   [0, 10, 0],
   [1.2, 18, 0],
-  [1.6, 0, 26],
-  [0.9, 0, 19],
-  [-1.2, 0, 17],
-  [0.6, 0, 15],
+  [1.6, 0, 24],
+  [1.6, 0, 14],
   [0.4, 0, 9],
   [-1.6, 0, 4],
   [-6, 0, 0.8],
+];
+
+const UPPER_STRIPE: readonly ProfilePoint[] = [
+  [2.2, 0, 23],
+  [2.2, 0, 19],
+];
+
+const LOWER_STRIPE: readonly ProfilePoint[] = [
+  [2.2, 0, 19],
+  [2.2, 0, 16],
 ];
 
 const BOTTOM_EDGE: readonly ProfilePoint[] = [
@@ -203,6 +211,8 @@ export type SoleGeometries = {
   footbed: BufferGeometry;
   wall: BufferGeometry;
   sole: BufferGeometry;
+  upperStripe: BufferGeometry;
+  lowerStripe: BufferGeometry;
 };
 
 export function buildSole(): SoleGeometries {
@@ -216,5 +226,15 @@ export function buildSole(): SoleGeometries {
   const sole = new MeshBuilder();
   fillFace(sole, rows, -1);
   wrapEdge(sole, loop, BOTTOM_EDGE);
-  return { footbed: footbed.build(), wall: wall.build(), sole: sole.build() };
+  const upperStripe = new MeshBuilder();
+  wrapEdge(upperStripe, loop, UPPER_STRIPE);
+  const lowerStripe = new MeshBuilder();
+  wrapEdge(lowerStripe, loop, LOWER_STRIPE);
+  return {
+    footbed: footbed.build(),
+    wall: wall.build(),
+    sole: sole.build(),
+    upperStripe: upperStripe.build(),
+    lowerStripe: lowerStripe.build(),
+  };
 }

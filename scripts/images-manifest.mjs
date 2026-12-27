@@ -3,6 +3,37 @@ const FILES = `${STORE}/cdn/shop/files`;
 
 export const PRODUCTS = [
   {
+    id: "brasil-logo-azul",
+    name: "Chinelo Havaianas Brasil Logo",
+    color: "Azul",
+    page: `${STORE}/products/chinelo-havaianas-brasil-logo-4110850-2711`,
+    url: `${FILES}/4110850-brasil-logo-2711-0_a72664d2-aa68-489b-9e3a-0aa0e613ea62.jpg`,
+    cut: { whiteFrom: 243, minHole: 700, soften: 2 },
+  },
+  {
+    id: "brasil-logo-branco",
+    name: "Chinelo Havaianas Brasil Logo",
+    color: "Branco",
+    page: `${STORE}/products/chinelo-havaianas-brasil-logo-4110850-0001`,
+    url: `${FILES}/4110850-brasil-logo-0001-0_cdb76ee2-83c9-42ec-a5c2-b1ecfc76095a.jpg`,
+    cut: { whiteFrom: 243, minHole: 700, soften: 2 },
+  },
+  {
+    id: "brasil-logo-amarelo-pop",
+    name: "Chinelo Havaianas Brasil Logo",
+    color: "Amarelo Pop",
+    page: `${STORE}/products/chinelo-havaianas-brasil-logo-4110850-1740`,
+    url: `${FILES}/4110850-brasil-logo-1740-0_19ddae3c-b404-42ab-bbea-c47a284e2870.jpg`,
+    cut: { whiteFrom: 170, minHole: 100, soften: 1 },
+  },
+  {
+    id: "brasil-logo-verde",
+    name: "Chinelo Havaianas Brasil Logo",
+    color: "Verde",
+    page: `${STORE}/products/chinelo-havaianas-brasil-logo-4110850_2079`,
+    url: `${FILES}/4110850-2079-brasil-logo-0.png`,
+  },
+  {
     id: "top-branco",
     name: "Chinelo Havaianas Top",
     color: "Branco",
@@ -56,4 +87,4 @@ export const PRODUCTS = [
   },
 ];
 
-export const HERO_VIEWS = { top: "chinelo-cima", sole: "chinelo-sola", heel: "chinelo-calcanhar" };
+export const HERO_VIEWS = { top: "chinelo-cima", sole: "chinelo-sola" };
