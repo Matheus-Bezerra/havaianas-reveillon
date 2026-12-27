@@ -5,8 +5,8 @@ export const UNIT = 1 / 500;
 const { width, height } = SLIPPER_SCAN;
 const TOE_LENGTH = 330;
 const TOE_LIFT = 26;
-const HEEL_DEPTH = 82;
-const TOE_DEPTH = 60;
+const HEEL_DEPTH = 56;
+const TOE_DEPTH = 46;
 
 export function toeLift(y: number): number {
   const reach = Math.max(0, 1 - y / TOE_LENGTH);

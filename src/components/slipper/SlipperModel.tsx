@@ -2,15 +2,8 @@
 
 import { useLoader } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
-import {
-  Color,
-  TextureLoader,
-  Vector2,
-  type BufferGeometry,
-  type WebGLProgramParametersWithUniforms,
-} from "three";
+import { TextureLoader, Vector2, type BufferGeometry } from "three";
 import { SLIPPER_SCAN } from "@/data/slipper-scan";
-import { buildLogoRelief } from "@/lib/slipper/logo-relief";
 import type { Rubber } from "@/lib/slipper/rubber";
 import { buildSole } from "@/lib/slipper/sole";
 import { buildStrap } from "@/lib/slipper/strap";
@@ -28,15 +21,10 @@ const ANISOTROPY = 8;
 const FOOTBED_RELIEF = new Vector2(0.5, 0.5);
 const SOLE_RELIEF = new Vector2(0.7, 0.7);
 const STRAP_RELIEF = new Vector2(0.4, 0.4);
-const HIDE_FLAT_LOGO = `
-#include <map_fragment>
-float flatLogo = smoothstep(0.03, 0.12, diffuseColor.r - diffuseColor.b);
-diffuseColor.rgb = mix(diffuseColor.rgb, uStrapColor, flatLogo);
-`;
+const STRIPES = { upper: "#1F8A4C", lower: "#F2C230" } as const;
 
-function buildGeometries(): Record<"footbed" | "wall" | "sole" | "strap" | "logo", BufferGeometry> {
-  const strap = buildStrap();
-  return { ...buildSole(), strap, logo: buildLogoRelief(strap) };
+function buildGeometries() {
+  return { ...buildSole(), strap: buildStrap() } satisfies Record<string, BufferGeometry>;
 }
 
 let built: ReturnType<typeof buildGeometries> | null = null;
@@ -51,17 +39,6 @@ export function SlipperModel({ rubber }: { rubber: Rubber }) {
     TEXTURE_URLS,
   );
   const geometries = useMemo(() => slipperGeometries(), []);
-  const shapeStrap = useMemo(() => {
-    const strapColor = { value: new Color(colors.strap) };
-    return (shader: WebGLProgramParametersWithUniforms) => {
-      rubber.shape(shader);
-      shader.uniforms.uStrapColor = strapColor;
-      shader.fragmentShader = shader.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform vec3 uStrapColor;")
-        .replace("#include <map_fragment>", HIDE_FLAT_LOGO);
-    };
-  }, [rubber]);
-
   useEffect(
     () => () => {
       for (const geometry of Object.values(geometries)) geometry.dispose();
@@ -111,11 +88,22 @@ export function SlipperModel({ rubber }: { rubber: Rubber }) {
           normalMap-anisotropy={ANISOTROPY}
           normalScale={STRAP_RELIEF}
           roughness={0.48}
-          onBeforeCompile={shapeStrap}
+          onBeforeCompile={rubber.shape}
         />
       </mesh>
-      <mesh geometry={geometries.logo} {...shared}>
-        <meshStandardMaterial color={colors.logo} roughness={0.42} onBeforeCompile={rubber.shape} />
+      <mesh geometry={geometries.upperStripe} {...shared}>
+        <meshStandardMaterial
+          color={STRIPES.upper}
+          roughness={0.7}
+          onBeforeCompile={rubber.shape}
+        />
+      </mesh>
+      <mesh geometry={geometries.lowerStripe} {...shared}>
+        <meshStandardMaterial
+          color={STRIPES.lower}
+          roughness={0.7}
+          onBeforeCompile={rubber.shape}
+        />
       </mesh>
     </group>
   );

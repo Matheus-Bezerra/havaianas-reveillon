@@ -22,7 +22,7 @@ Um chinelo virado que todo brasileiro quer desvirar. O gesto vira o ano, e as 7 
 
 ## Operating Context
 
-O visitante chega pelo reel, desvira o chinelo, escolhe um par no mar, pula as 7 ondas, lança os fogos, vê os pares na praia de
+O visitante chega pelo reel, desvira o chinelo, passa pelos pares andando, um desejo por tela, pula as 7 ondas, lança os fogos, vê os pares na praia de
 dia e segue para o site oficial. Sem som.
 
 ## Capabilities and Constraints
@@ -38,7 +38,7 @@ dia e segue para o site oficial. Sem som.
 
 ## Evidence on Hand
 
-Conferido em havaianas.com.br em 26/12/2026: Chinelo Havaianas Top em Branco, Amarelo Pop, Vermelho Apache e Verde Pátria.
+Conferido em havaianas.com.br em 27/12/2026: Chinelo Havaianas Brasil Logo em Branco, Amarelo Pop e Verde; Chinelo Havaianas Top em Vermelho Apache.
 Não inventar materiais, benefícios, preços nem história da marca.
 
 ## Product Principles

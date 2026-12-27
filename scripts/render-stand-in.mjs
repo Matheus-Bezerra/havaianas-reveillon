@@ -10,8 +10,8 @@ const CHROME =
 const PAGE = process.argv[2] ?? "http://localhost:3000";
 const OUTPUT = "public/img/chinelo/duble";
 const VARIANTS = [
-  { name: "largo", width: 1000, height: 1000 },
-  { name: "alto", width: 600, height: 1000 },
+  { name: "branco-largo", width: 1000, height: 1000 },
+  { name: "branco-alto", width: 600, height: 1000 },
 ];
 const SCALE = 1.5;
 const ONLY_THE_SLIPPER = `

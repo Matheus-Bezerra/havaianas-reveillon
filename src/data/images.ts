@@ -1,6 +1,54 @@
 import type { HeroImages, PairImages } from "./types";
 
 export const PAIR_IMAGES = {
+  "brasil-logo-azul": {
+    pair: {
+      src: "/img/pares/brasil-logo-azul-par.webp",
+      width: 856,
+      height: 1070,
+    },
+    single: {
+      src: "/img/pares/brasil-logo-azul-pe.webp",
+      width: 410,
+      height: 1069,
+    },
+  },
+  "brasil-logo-branco": {
+    pair: {
+      src: "/img/pares/brasil-logo-branco-par.webp",
+      width: 843,
+      height: 1057,
+    },
+    single: {
+      src: "/img/pares/brasil-logo-branco-pe.webp",
+      width: 398,
+      height: 1046,
+    },
+  },
+  "brasil-logo-amarelo-pop": {
+    pair: {
+      src: "/img/pares/brasil-logo-amarelo-pop-par.webp",
+      width: 841,
+      height: 1057,
+    },
+    single: {
+      src: "/img/pares/brasil-logo-amarelo-pop-pe.webp",
+      width: 403,
+      height: 1055,
+    },
+  },
+  "brasil-logo-verde": {
+    pair: {
+      src: "/img/pares/brasil-logo-verde-par.webp",
+      width: 969,
+      height: 1200,
+    },
+    single: {
+      src: "/img/pares/brasil-logo-verde-pe.webp",
+      width: 457,
+      height: 1200,
+    },
+  },
   "top-branco": {
     pair: {
       src: "/img/pares/top-branco-par.webp",
@@ -91,16 +139,11 @@ export const HERO_IMAGES: HeroImages = {
   top: {
     src: "/img/chinelo/chinelo-cima.webp",
     width: 526,
-    height: 1371,
+    height: 1400,
   },
   sole: {
     src: "/img/chinelo/chinelo-sola.webp",
-    width: 600,
-    height: 1494,
-  },
-  heel: {
-    src: "/img/chinelo/chinelo-calcanhar.webp",
-    width: 897,
-    height: 1487,
+    width: 526,
+    height: 1400,
   },
 };
