@@ -93,6 +93,13 @@
 
   --animate-float: float 6s ease-in-out infinite alternate;
 
+  --animate-swell: swell 5s linear infinite;
+
+  @keyframes swell {
+    to {
+      transform: translateX(-240px);
+    }
+  }
   @keyframes float {
     from {
       transform: translateY(-3%) rotate(-3deg);

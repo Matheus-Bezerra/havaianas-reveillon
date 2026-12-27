@@ -19,7 +19,7 @@ Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos ante
 - Vero Latte: caixa que abre no scroll, padrão de picolés.
 - Monster: clicar na lata, seletor de 4 latas, "Raio-X" de números, palavra gigante em contorno, catálogo em faixas.
 - Bauducco: laço que se puxa, panettone que se parte, fita arrastável, scroll horizontal com a massa, mesa de produtos, cartão em PNG.
-Aqui as mecânicas novas são: a chinelada que desvira o chinelo em 3D, chamar o par pela correnteza, pular 7 ondas que escrevem ANO NOVO,
+Aqui as mecânicas novas são: a chinelada que desvira o chinelo em 3D, os pares que saem andando, um desejo por tela, pular 7 ondas que escrevem ANO NOVO,
 tira que vira estilingue de fogos e pares fincados na areia.
 
 ## Decisões fixas
@@ -28,8 +28,7 @@ tira que vira estilingue de fogos e pares fincados na areia.
 - A hero é uma animação automática: a cena se monta, o chinelo cai virado e a chinelada o desvira. Sem gesto e sem botão. A rolagem nunca dispara, completa nem trava nada dela.
 - Textos da hero: "Chinelo virado, não!" e "Desvira que o ano vira".
 - Não usar "pé direito" nem "pé esquerdo". Não copiar a arte em relevo da campanha oficial de Ano Novo.
-- O chinelo da hero é o Top Max Comfort cinza com logo laranja de Matheus, limpo e em bom estado, igual ao real em modelo,
-  cores, logo e desenho da sola. No reel, ele é jogado, cai virado e o site
+- O chinelo da hero é o Havaianas Brasil Logo Branco, com a bandeira do Brasil. No reel, ele é jogado, cai virado e o site
   abre com ele na mesma posição.
 - Significados: branco = paz, amarelo = dinheiro, vermelho = paixão, verde = esperança.
 - A compra acontece só no site oficial. Sem preços aqui.
@@ -51,17 +50,18 @@ Three.js (fixo em 0.182.0: da 0.183 em diante o React Three Fiber gera aviso no 
 ## Regras de conteúdo
 - Conteúdo em src/data/, tipado. Nada de texto, link ou número fixo em componente.
 - Não inventar materiais, benefícios, preços ou história da marca. Texto de produto só do site oficial, com data de consulta.
-- Pares conferidos em havaianas.com.br (26/12/2026), Chinelo Havaianas Top: Branco, Amarelo Pop, Vermelho Apache, Verde Pátria.
+- Pares conferidos em havaianas.com.br (27/12/2026): Brasil Logo Branco, Amarelo Pop e Verde; Top Vermelho Apache.
 
 ## Imagens
 - Fotos do site oficial primeiro, baixadas por script, com origem em public/img/CREDITS.md.
 - Imagens por IA (Codex) só entram com minha aprovação, registradas em CREDITS.md como "gerada por IA".
-- Fotos do meu chinelo: não versionar os originais com mão, corpo ou casa ao fundo.
+- Não usar fotos do meu chinelo antigo: a hero usa só o modelo oficial.
 - Manter robots noindex e o aviso de conceito.
 
 ## Código
 - Tema por seção via variáveis CSS (--bg, --bg2, --fg, --accent, --on).
-- No DOM, animar só transform, opacity e clip-path. No 3D, uma cena e um canvas; pausar quando sair da tela.
+- No DOM, animar só transform, opacity e clip-path. No 3D, uma cena e um canvas (a água da F5 é a exceção: um
+  segundo canvas leve); pausar quando sair da tela.
 - Respeitar prefers-reduced-motion. Sem WebGL, cenas paradas com todo o conteúdo.
 - Server Components por padrão; "use client" só onde há interação, scroll, GSAP ou 3D.
 - Lenis integrado ao ScrollTrigger (lenis.on("scroll", ScrollTrigger.update) + gsap.ticker).

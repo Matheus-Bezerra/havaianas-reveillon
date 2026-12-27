@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {NAV.skip}
         </a>
         <SmoothScroll>
-          <main id="conteudo" tabIndex={-1} className="outline-none">
+          <main id="conteudo" tabIndex={-1} className="relative outline-none">
             {children}
           </main>
           <Footer />
