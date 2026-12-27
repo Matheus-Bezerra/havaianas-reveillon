@@ -5,15 +5,16 @@ Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance s
 ANO NOVO → tira-estilingue e fogos → amanhecer → pares fincados na areia → rodapé.
 
 ## Andamento
+A numeração é a ordem de construção. Na página, a ordem continua a da história: as 7 ondas, os fogos e, por último, os pares.
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
 - [x] F2 · Teste do chinelo 3D
 - [x] F3 · Hero: desvirar o chinelo
 - [x] F4 · Chinelos andando
-- [ ] F5 · As 7 ondas
+- [ ] F5 · Pares para a virada
 - [ ] F6 · Fogos e amanhecer
-- [ ] F7 · Pares para a virada
+- [ ] F7 · As 7 ondas
 - [ ] F8 · Rodapé e acabamento
 
 ## F0 · Setup
@@ -36,29 +37,31 @@ Animação automática, sem gesto e sem depender da rolagem.
 3. Ele sobe girando quase até o alto da tela. Lá em cima o vermelho explode em amarelo, ANO VELHO vira ANO NOVO e os
    chinelos coloridos voam. Depois ele desce e pousa desvirado. Logo, chinelo e palavras ficam empilhados, sem se cobrir.
 4. "Desvira que o ano vira." Sem botão; recarregar a página repete.
-A versão na areia ficou guardada no git stash, como referência para a F5. A F5 precisa de outra palavra: ANO NOVO já aparece aqui.
+A versão na areia ficou guardada no git stash, como referência para a F7. A F7 precisa de outra palavra: ANO NOVO já aparece aqui.
 
 ## F4 · Chinelos andando
 Um desejo por tela: PAZ, DINHEIRO, PAIXÃO e ESPERANÇA, cada um com fundo na sua cor, palavra gigante, o par, o modelo e
 "Quero a minha", que abre a página oficial daquele par em outra aba. Conforme a rolagem, o par sai andando, um pé depois
 do outro, e o próximo chega andando: para o lado no desktop, de baixo para cima no celular. A seção entra por cima da hero
 com a borda ondulada. Também dá para arrastar para o lado. Sem bolinhas nem miniaturas. Branco, amarelo e verde são o Brasil Logo, com a bandeirinha; o vermelho é o Top.
-A água em shader ficou em src/components/sea para a F5; a primeira versão está em assets/referencia/f4-mar-original.tar.gz.
+A água em shader ficou em src/components/sea para a F7; a primeira versão está em assets/referencia/f4-mar-original.tar.gz.
 
-## F5 · As 7 ondas
-Segurar agacha, soltar pula. Cada onda deixa uma letra de A-N-O-N-O-V-O na areia. Errar só molha; ninguém perde.
-Ideia a decidir: trocar ANO NOVO (que já aparece na hero) por ALEGRIA, também com 7 letras, uma por onda. Visual chapado,
-com letras gigantes.
+## F5 · Pares para a virada
+Praia de dia, com chinelos fincados em pé na areia, fundo chapado e sombra longa. Tocar em um par faz ele saltar da areia,
+girar e mostrar nome, cor e "Quero a minha", com o link oficial. Todos os pares visíveis de uma vez. Sem preços.
+Um único botão pequeno no canto, com um chinelinho e "Todos os pares", aparece só depois da hero e leva até esta seção.
+Sem bolinhas nem miniaturas.
+Antes de usar os pares que ainda não aparecem no site, conferir nome e link no site oficial, com data de consulta.
 
 ## F6 · Fogos e amanhecer
 A tira vira estilingue: puxar e soltar lança os fogos, refletidos na areia molhada. Depois amanhece. O "Quero a minha" já aparece na F4 e não se repete aqui.
 Ideia a decidir: como na F4 não se escolhe um par, soltar os fogos nas quatro cores dos desejos.
 Ideia a decidir: manter o estilingue e fazer os fogos com a mesma explosão recortada da hero, nas cores dos desejos.
 
-## F7 · Pares para a virada
-Praia de dia, com chinelos fincados em pé na areia. Tocar em um solta, gira e mostra nome, cor e link oficial. As 4 cores da
-Top e alguns modelos da página oficial de Ano Novo. Sem preços. Primeira a ser simplificada se o prazo apertar.
-Ideia a decidir: manter os pares fincados, mais simples, com fundo chapado e sombra longa.
+## F7 · As 7 ondas
+Segurar agacha, soltar pula. Cada onda deixa uma letra de A-N-O-N-O-V-O na areia. Errar só molha; ninguém perde.
+Ideia a decidir: trocar ANO NOVO (que já aparece na hero) por ALEGRIA, também com 7 letras, uma por onda. Visual chapado,
+com letras gigantes.
 
 Ideia para o conjunto: as cores contam o caminho da página: vermelho, amarelo, as cores dos desejos, areia, noite e amanhecer.
 

@@ -60,7 +60,7 @@ Three.js (fixo em 0.182.0: da 0.183 em diante o React Three Fiber gera aviso no 
 
 ## Código
 - Tema por seção via variáveis CSS (--bg, --bg2, --fg, --accent, --on).
-- No DOM, animar só transform, opacity e clip-path. No 3D, uma cena e um canvas (a água da F5 é a exceção: um
+- No DOM, animar só transform, opacity e clip-path. No 3D, uma cena e um canvas (a água da F7 é a exceção: um
   segundo canvas leve); pausar quando sair da tela.
 - Respeitar prefers-reduced-motion. Sem WebGL, cenas paradas com todo o conteúdo.
 - Server Components por padrão; "use client" só onde há interação, scroll, GSAP ou 3D.
