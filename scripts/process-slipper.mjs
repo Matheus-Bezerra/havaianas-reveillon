@@ -11,6 +11,7 @@ import {
   STRAP_RIGHT,
 } from "./slipper-strap.mjs";
 
+const LOGO_COLOR = "#F0521E";
 const HEIGHT = 1400;
 const TEXTURE = { width: 1024, height: 2048 };
 const OUT_DIR = path.join(PUBLIC_DIR, "chinelo/3d");
@@ -469,7 +470,12 @@ export const SLIPPER_SCAN: SlipperScan = ${JSON.stringify({
     },
     holes: STRAP_HOLES,
     textures,
-    colors: { footbed: toHex(footbedColor), sole: toHex(soleColor), strap: toHex(strapColor) },
+    colors: {
+      footbed: toHex(footbedColor),
+      sole: toHex(soleColor),
+      strap: toHex(strapColor),
+      logo: LOGO_COLOR,
+    },
   })};
 `,
 );

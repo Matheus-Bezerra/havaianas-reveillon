@@ -215,5 +215,5 @@ export const SLIPPER_SCAN: SlipperScan = {
     strap: "/img/chinelo/3d/tira.webp",
     strapNormal: "/img/chinelo/3d/tira-relevo.webp",
   },
-  colors: { footbed: "#BABAB8", sole: "#A1A09F", strap: "#737575" },
+  colors: { footbed: "#BABAB8", sole: "#A1A09F", strap: "#737575", logo: "#F0521E" },
 };

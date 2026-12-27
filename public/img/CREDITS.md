@@ -36,3 +36,14 @@ reconstruída com trechos da própria imagem, e o relevo é estimado pela luz da
 | chinelo/3d/palmilha e palmilha-relevo | chinelo-cima |
 | chinelo/3d/tira e tira-relevo | chinelo-cima |
 | chinelo/3d/sola e sola-relevo | chinelo-sola |
+
+## Logo
+
+Marca registrada da Havaianas, usada só para identificar o conceito. Vetor do cabeçalho de https://havaianas.com.br, consultado
+em 2026-12-26 e guardado em `src/data/brand-logo.ts`, sem a assinatura "Original do Brasil desde 1962".
+
+## Dublê do chinelo (abertura da hero)
+
+`chinelo/duble/largo.webp` e `chinelo/duble/alto.webp`: capturas do próprio chinelo 3D do site, geradas por
+`node scripts/render-stand-in.mjs <url do site rodando>`. Gerar de novo sempre que o modelo, a luz ou o
+enquadramento mudarem.

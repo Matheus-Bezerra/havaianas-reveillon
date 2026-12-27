@@ -13,9 +13,9 @@ import {
   SphereGeometry,
   type WebGLRenderer,
 } from "three";
-import { SLIPPER_LIGHT } from "@/data/slipper-stage";
+import { STUDIO_LIGHT } from "@/data/hero";
 
-const { key, rim, room } = SLIPPER_LIGHT;
+const { key, rim, room } = STUDIO_LIGHT;
 
 type Panel = {
   color: string;
@@ -48,7 +48,7 @@ function bakeRoom(gl: WebGLRenderer) {
   });
   scene.add(shell, ...panels);
   const generator = new PMREMGenerator(gl);
-  const target = generator.fromScene(scene, 0.03);
+  const target = generator.fromScene(scene, 0.03, 0.1, 100, { size: 128 });
   generator.dispose();
   for (const mesh of [shell, ...panels]) {
     mesh.geometry.dispose();
@@ -72,11 +72,11 @@ export function StudioLight() {
         position={[-2.2, 3.4, 4]}
         castShadow
         shadow-mapSize={[1024, 1024]}
-        shadow-radius={5}
+        shadow-radius={7}
         shadow-bias={-0.0004}
         shadow-normalBias={0.012}
       >
-        <orthographicCamera attach="shadow-camera" args={[-1.7, 1.7, 1.7, -1.7, 1, 9]} />
+        <orthographicCamera attach="shadow-camera" args={[-2.8, 2.8, 2.8, -2.8, 1, 12]} />
       </directionalLight>
       <directionalLight color={rim.color} intensity={rim.intensity} position={[3.5, 1, -3]} />
     </>
