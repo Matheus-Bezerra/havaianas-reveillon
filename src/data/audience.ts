@@ -10,10 +10,10 @@ export const AUDIENCE = {
 } as const;
 
 export const DUSK_COLORS = {
-  sand: "#EE9F78",
+  sand: "#E8C795",
   water: "#4FA9CF",
   foam: "#F7F3E8",
-  wet: "#C9775A",
+  wet: "#CFA56E",
 } as const;
 
 export type Point = { x: number; y: number };

@@ -9,6 +9,7 @@ import { AUDIENCE_IMAGES } from "@/data/images";
 import { EXTERNAL } from "@/data/links";
 import { MAX_STEPS } from "@/lib/footprints/trail";
 import { Barefoot, BarefootShape } from "./Barefoot";
+import { SandTexture } from "./SandTexture";
 import { useFootprintMotion } from "./useFootprintMotion";
 
 const palette = {
@@ -36,7 +37,9 @@ export function Footprints() {
           data-steps="dusk"
           aria-hidden
           className="absolute inset-0 bg-(--dusk) motion-reduce:bg-linear-to-b motion-reduce:from-(--sand) motion-reduce:to-(--dusk)"
-        />
+        >
+          <SandTexture />
+        </div>
         <div
           data-steps="stage"
           className="relative h-svh min-h-[38rem] [--pair:min(21svh,46vw)] dk:[--pair:min(40svh,23vw)]"
