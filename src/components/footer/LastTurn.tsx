@@ -7,7 +7,7 @@ import { FOOTER, FOOTER_ROW } from "@/data/site";
 import { useLastTurnMotion } from "./useLastTurnMotion";
 
 const FACE = "h-full w-full max-w-none object-contain drop-shadow-[8px_10px_0_rgb(7_22_43/0.28)]";
-const SIZES = "(min-width: 900px) 14vw, 26vw";
+const SIZES = "(min-width: 900px) 14vw, 22vw";
 
 export function LastTurn() {
   const root = useRef<HTMLDivElement>(null);
@@ -23,7 +23,7 @@ export function LastTurn() {
       </div>
       <div
         aria-hidden
-        className="flex justify-center gap-[calc(var(--tall)*0.07)] [--tall:min(46svh,62vw)] dk:[--tall:min(44svh,30vw)] short:[--tall:52svh]"
+        className="flex w-[calc(var(--tall)*1.74)] flex-wrap justify-center gap-x-[calc(var(--tall)*0.07)] gap-y-[calc(var(--tall)*0.09)] [--tall:min(28svh,52vw)] dk:w-auto dk:flex-nowrap dk:[--tall:min(44svh,30vw)] short:w-auto short:flex-nowrap short:[--tall:52svh]"
       >
         {FOOTER_ROW.map(({ image, wideOnly }) => {
           const { single } = PAIR_IMAGES[image];
@@ -31,7 +31,7 @@ export function LastTurn() {
             <div
               key={image}
               data-turn="slot"
-              className={`relative h-(--tall) w-[calc(var(--tall)*0.38)] shrink-0 perspective-[1200px] ${wideOnly ? "max-dk:hidden" : ""}`}
+              className={`relative h-(--tall) w-[calc(var(--tall)*0.38)] shrink-0 perspective-[1200px] ${wideOnly ? "short:max-dk:hidden" : ""}`}
             >
               <div className="h-full transform-3d">
                 <div className="h-full backface-hidden">

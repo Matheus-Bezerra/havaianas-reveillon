@@ -112,14 +112,13 @@ export function useLastTurnMotion(root: RefObject<HTMLElement | null>) {
     () => {
       const pick = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
-      mm.add({ motion: MQ.motion, desktop: MQ.desktop }, (context) => {
-        const { motion, desktop } = context.conditions as Record<string, boolean>;
+      mm.add({ motion: MQ.motion, spread: MQ.spread }, (context) => {
+        const { motion } = context.conditions as Record<string, boolean>;
         if (!motion) return;
         const slots = pick<HTMLElement>("[data-turn=slot]")
           .filter((box) => box.offsetParent !== null)
           .map((box) => ({ box, flip: box.firstElementChild as HTMLElement }));
-        const places = slots.map((_, i) => i);
-        const turning = desktop ? places : places.slice(1, -1);
+        const turning = slots.map((_, i) => i);
         const first = slots[(slots.length - 1) / 2];
         const [before] = pick("[data-turn=before]");
         const [after] = pick("[data-turn=after]");
