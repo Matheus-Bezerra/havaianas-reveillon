@@ -2,7 +2,7 @@ Leia o CLAUDE.md antes de tudo. Experiência conceitual "Havaianas Réveillon" p
 Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance sem meu ok.
 
 **História:** o chinelo cai virado sobre ANO VELHO → a chinelada desvira → 4 pares passam andando, um desejo por tela, com "Quero a minha" → pares
-fincados na areia → pegadas que levam ao par de cada público, com o entardecer → estilingue de chinelo e fogos → amanhecer → rodapé.
+fincados na areia → pegadas que levam ao par de cada público, com o entardecer → estilingue de chinelo e fogos, com o encerramento à noite → rodapé.
 
 ## Andamento
 A numeração é a ordem de construção. Na página, a ordem é a da história: os pares e, por último, os fogos.
@@ -14,7 +14,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F3 · Hero: desvirar o chinelo
 - [x] F4 · Chinelos andando
 - [x] F5 · Pares para a virada
-- [x] F6 · Fogos e amanhecer
+- [x] F6 · Fogos
 - [x] F7 · Pegadas na areia
 - [ ] F8 · Rodapé e acabamento
 
@@ -55,11 +55,11 @@ e "Quero a minha", que abre a página oficial. Tocar na areia finca o par de vol
 Um único botão pequeno no canto, com um chinelinho e "Todos os pares", aparece só depois da hero e leva até esta seção.
 Sem bolinhas nem miniaturas.
 
-## F6 · Fogos e amanhecer
+## F6 · Fogos
 Estilingue de chinelo: a mesma praia do golzinho, de noite, logo depois dele. O Brasil Logo Branco fica fincado de ponta-cabeça
 e a tira real, esticada, vira o estilingue. Quatro tiros, um por desejo (PAZ, DINHEIRO, PAIXÃO e ESPERANÇA): o chinelinho sobe,
 explode em chinelinhos na cor do desejo e a palavra fica no céu, com reflexo no mar. Também funciona com um toque ou pelo teclado.
-Depois do quarto, o show final e o amanhecer vêm sozinhos: o sol nasce em anéis de cor, com "Bom dia, ano novo!" e "Anoitecer de novo".
+Depois do quarto, o show final vem sozinho e continua noite: os quatro desejos brilham no céu, com "Virou!" e "Lançar de novo".
 A rolagem nunca trava. O "Quero a minha" já aparece na F4 e não se repete aqui.
 
 ## F7 · Pegadas na areia
@@ -68,7 +68,7 @@ pegadas descalças se carimbam na areia, cada trilha com seu tamanho e jeito (a 
 pessoas lado a lado), e no fim de cada uma surge um par oficial. Uma onda apaga as pegadas e ficam os quatro, com "Ver coleção", que abre
 a coleção oficial em outra aba. A areia entardece com a rolagem e liga o dia do golzinho à noite do estilingue. Sem preços.
 
-Ideia para o conjunto: as cores contam o caminho da página: vermelho, amarelo, as cores dos desejos, areia, noite e amanhecer.
+Ideia para o conjunto: as cores contam o caminho da página: vermelho, amarelo, as cores dos desejos, areia e noite.
 
 ## F8 · Rodapé e acabamento
 Aviso de conceito, link oficial e crédito. Celular, acessibilidade, desempenho, imagem de compartilhamento e roteiro do reel.

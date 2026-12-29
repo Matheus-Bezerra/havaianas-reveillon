@@ -18,12 +18,12 @@ primeiros segundos (a hero) e um site que se sustenta quando o visitante explora
 
 ## Positioning
 
-Um chinelo virado que todo brasileiro quer desvirar. O gesto vira o ano, e as 7 ondas escrevem ANO NOVO, uma letra por onda.
+Um chinelo virado que todo brasileiro quer desvirar. O gesto vira o ano: ANO VELHO se transforma em ANO NOVO.
 
 ## Operating Context
 
-O visitante chega pelo reel, desvira o chinelo, passa pelos pares andando, um desejo por tela, vê os pares na praia de dia, lança os
-4 desejos em fogos com o estilingue de chinelo, vê o dia amanhecer e segue para o site oficial. Sem som.
+O visitante chega pelo reel, desvira o chinelo, passa pelos pares andando, um desejo por tela, vê os pares na praia de dia, segue as
+pegadas na areia até o par de cada público, lança os 4 desejos em fogos com o estilingue de chinelo e segue para o site oficial. Sem som.
 
 ## Capabilities and Constraints
 
@@ -45,7 +45,7 @@ Não inventar materiais, benefícios, preços nem história da marca.
 
 1. A hero é o reel.
 2. Mecânica nova a cada projeto.
-3. Réveillon pelo ritual brasileiro (chinelo, sete ondas, fogos), não por enfeite.
+3. Réveillon pelo ritual brasileiro (chinelo, praia, fogos), não por enfeite.
 4. Só fatos conferidos da marca.
 5. Desktop impressiona, celular funciona sem concessão.
 
