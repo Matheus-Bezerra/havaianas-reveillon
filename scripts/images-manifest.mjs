@@ -87,4 +87,41 @@ export const PRODUCTS = [
   },
 ];
 
+export const AUDIENCE_PRODUCTS = [
+  {
+    id: "farm-porcelana",
+    audience: "mulher",
+    name: "Chinelo Havaianas Farm Rio Porcelana de Flor",
+    color: "Branco",
+    page: `${STORE}/products/chinelo-havaianas-farm-rio-porcelana-de-flor-4150893_0001`,
+    url: `${FILES}/tbd-0001-0-Copia.png`,
+  },
+  {
+    id: "max-comfort-cinza",
+    audience: "homem",
+    name: "Chinelo Havaianas (modelo a confirmar, parecido com o Top Max Comfort)",
+    color: "Cinza",
+    page: "não encontrada no site oficial",
+    extension: ".png",
+    cut: { whiteFrom: 245, minHole: 60, soften: 1 },
+  },
+  {
+    id: "disney-stitch",
+    audience: "infantil",
+    name: "Chinelo Havaianas Top Disney Classicos Stitch",
+    color: "Creme",
+    page: `${STORE}/products/chinelo-havaianas-top-disney-classicos-stitch-4148941_9256`,
+    url: `${FILES}/4148941-9256-top-disney-classics-0.png`,
+  },
+  {
+    id: "kit-nautical-bolsa",
+    audience: "kits",
+    name: "Kit Havaianas: Chinelo Nautical Breeze + Bolsa de Praia",
+    color: "—",
+    page: `${STORE}/products/kit-havaianas-para-presente-chinelo-top-nautical-breeze-bolsa-havaianas-print`,
+    url: `${FILES}/kit-top-nautical-bolsa-praia-frevo.jpg`,
+    cut: { whiteFrom: 238, minHole: 700, soften: 2 },
+  },
+];
+
 export const HERO_VIEWS = { top: "chinelo-cima", sole: "chinelo-sola" };

@@ -1,12 +1,12 @@
 Leia o CLAUDE.md antes de tudo. Experiência conceitual "Havaianas Réveillon" para o meu portfólio, em fases (F0 a F8).
 Ao fim de cada fase, pare, mostre o que mudou e proponha o commit. Não avance sem meu ok.
 
-**História:** o chinelo cai virado sobre ANO VELHO → a chinelada desvira → 4 pares passam andando, um desejo por tela, com "Quero a minha" → 7 ondas escrevem
-ANO NOVO → pares fincados na areia → estilingue de chinelo e fogos → amanhecer → rodapé.
+**História:** o chinelo cai virado sobre ANO VELHO → a chinelada desvira → 4 pares passam andando, um desejo por tela, com "Quero a minha" → pares
+fincados na areia → pegadas que levam ao par de cada público, com o entardecer → estilingue de chinelo e fogos → amanhecer → rodapé.
 
 ## Andamento
 A numeração é a ordem de construção. Na página, a ordem é a da história: os pares e, por último, os fogos.
-O lugar das 7 ondas (e se elas ainda entram) se decide na F7.
+As pegadas (F7) ficam entre o golzinho (F5) e o estilingue (F6). Elas entraram no lugar das 7 ondas.
 Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesmo commit).
 - [x] F0 · Setup
 - [x] F1 · Imagens
@@ -15,7 +15,7 @@ Marcar [x] só quando eu aprovar a fatia e pedir o commit (o check entra no mesm
 - [x] F4 · Chinelos andando
 - [x] F5 · Pares para a virada
 - [x] F6 · Fogos e amanhecer
-- [ ] F7 · As 7 ondas
+- [x] F7 · Pegadas na areia
 - [ ] F8 · Rodapé e acabamento
 
 ## F0 · Setup
@@ -62,10 +62,11 @@ explode em chinelinhos na cor do desejo e a palavra fica no céu, com reflexo no
 Depois do quarto, o show final e o amanhecer vêm sozinhos: o sol nasce em anéis de cor, com "Bom dia, ano novo!" e "Anoitecer de novo".
 A rolagem nunca trava. O "Quero a minha" já aparece na F4 e não se repete aqui.
 
-## F7 · As 7 ondas
-Segurar agacha, soltar pula. Cada onda deixa uma letra de A-N-O-N-O-V-O na areia. Errar só molha; ninguém perde.
-Ideia a decidir: trocar ANO NOVO (que já aparece na hero) por ALEGRIA, também com 7 letras, uma por onda. Visual chapado,
-com letras gigantes.
+## F7 · Pegadas na areia
+"Tem pra todo pé": Mulher, Homem, Infantil e Kits. A tela fica parada, com a areia do golzinho vista de cima. Conforme a rolagem,
+pegadas descalças se carimbam na areia, cada trilha com seu tamanho e jeito (a infantil é pequena e ziguezagueia, a dos kits são duas
+pessoas lado a lado), e no fim de cada uma surge um par oficial. Uma onda apaga as pegadas e ficam os quatro, com "Ver coleção", que abre
+a coleção oficial em outra aba. A areia entardece com a rolagem e liga o dia do golzinho à noite do estilingue. Sem preços.
 
 Ideia para o conjunto: as cores contam o caminho da página: vermelho, amarelo, as cores dos desejos, areia, noite e amanhecer.
 

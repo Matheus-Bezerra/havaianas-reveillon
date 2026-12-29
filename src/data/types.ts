@@ -79,3 +79,5 @@ export type PairImageId =
   | "top-vermelho-apache"
   | "brasil-logo-verde"
   | "surfer-coast-novo-grafite";
+
+export type AudienceId = "mulher" | "homem" | "infantil" | "kits";

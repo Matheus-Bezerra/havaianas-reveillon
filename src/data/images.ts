@@ -1,4 +1,4 @@
-import type { HeroImages, PairImages } from "./types";
+import type { AudienceId, HeroImages, ImageAsset, PairImages } from "./types";
 
 export const PAIR_IMAGES = {
   "brasil-logo-azul": {
@@ -134,6 +134,29 @@ export const PAIR_IMAGES = {
     },
   },
 } as const satisfies Record<string, PairImages>;
+
+export const AUDIENCE_IMAGES: Record<AudienceId, ImageAsset> = {
+  mulher: {
+    src: "/img/pares/farm-porcelana.webp",
+    width: 784,
+    height: 988,
+  },
+  homem: {
+    src: "/img/pares/max-comfort-cinza.webp",
+    width: 960,
+    height: 1200,
+  },
+  infantil: {
+    src: "/img/pares/disney-stitch.webp",
+    width: 957,
+    height: 1200,
+  },
+  kits: {
+    src: "/img/pares/kit-nautical-bolsa.webp",
+    width: 1152,
+    height: 875,
+  },
+};
 
 export const HERO_IMAGES: HeroImages = {
   top: {

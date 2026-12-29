@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { HERO_VIEWS, PRODUCTS } from "./images-manifest.mjs";
+import { AUDIENCE_PRODUCTS, HERO_VIEWS, PRODUCTS } from "./images-manifest.mjs";
 import { HERO_DIR, IMAGES_DATA, originalPath, PUBLIC_DIR } from "./images.mjs";
 
 const MIN_GAP_ALPHA = 24;
@@ -143,6 +143,17 @@ const entries = await Promise.all(
   }),
 );
 
+const audience = await Promise.all(
+  AUDIENCE_PRODUCTS.map(async (product) => {
+    const image = await readRgba(originalPath(product));
+    if (product.cut) await cutWhite(image, product.cut);
+    const { width, height } = image;
+    const whole = await exportWebp(image, { left: 0, top: 0, width, height }, product.id);
+    console.log(`✓ ${product.id} ${whole.width}×${whole.height}`);
+    return [product.audience, whole];
+  }),
+);
+
 const hero = await Promise.all(
   Object.entries(HERO_VIEWS).map(async ([view, name]) => {
     const image = await writeWebp(sharp(path.join(HERO_DIR, `${name}.png`)), `chinelo/${name}`, 92);
@@ -153,9 +164,11 @@ const hero = await Promise.all(
 
 await writeFile(
   IMAGES_DATA,
-  `import type { HeroImages, PairImages } from "./types";
+  `import type { AudienceId, HeroImages, ImageAsset, PairImages } from "./types";
 
 export const PAIR_IMAGES = ${JSON.stringify(Object.fromEntries(entries), null, 2)} as const satisfies Record<string, PairImages>;
+
+export const AUDIENCE_IMAGES: Record<AudienceId, ImageAsset> = ${JSON.stringify(Object.fromEntries(audience), null, 2)};
 
 export const HERO_IMAGES: HeroImages = ${JSON.stringify(Object.fromEntries(hero), null, 2)};
 `,

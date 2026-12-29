@@ -4,7 +4,7 @@ import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mound } from "@/components/beach/Mound";
 import { WaveEdge } from "@/components/sea/WaveEdge";
-import { BEACH_COLORS } from "@/data/beach";
+import { DUSK_COLORS } from "@/data/audience";
 import { FIREWORKS, NIGHT_COLORS, NIGHT_SKY, WISH_SHOTS } from "@/data/fireworks";
 import { PAIR_IMAGES } from "@/data/images";
 import { SLIPPER_SCAN } from "@/data/slipper-scan";
@@ -77,7 +77,7 @@ export function Fireworks() {
       id={FIREWORKS.id}
       aria-labelledby="fogos-titulo"
       className="relative z-10 pt-14"
-      style={{ background: BEACH_COLORS.sand }}
+      style={{ background: DUSK_COLORS.sand }}
     >
       <div
         ref={stage}
