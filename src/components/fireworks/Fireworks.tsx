@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mound } from "@/components/beach/Mound";
 import { WaveEdge } from "@/components/sea/WaveEdge";
 import { BEACH_COLORS } from "@/data/beach";
-import { DAWN_RINGS, FIREWORKS, NIGHT_COLORS, NIGHT_SKY, WISH_SHOTS } from "@/data/fireworks";
+import { FIREWORKS, NIGHT_COLORS, NIGHT_SKY, WISH_SHOTS } from "@/data/fireworks";
 import { PAIR_IMAGES } from "@/data/images";
 import { SLIPPER_SCAN } from "@/data/slipper-scan";
 import { WISHES } from "@/data/wishes";
@@ -29,7 +29,6 @@ const EDGES = [
 ] as const;
 
 const EDGE = { "--water": NIGHT_SKY } as CSSProperties;
-const DAY_EDGE = { "--water": DAWN_RINGS[0].color } as CSSProperties;
 
 function spriteUrl({ image }: (typeof WISH_SHOTS)[number]): string {
   const { src, width, height } = PAIR_IMAGES[image].single;
@@ -45,7 +44,7 @@ export function Fireworks() {
   const [phase, setPhase] = useState<FireworkPhase>("night");
   const inView = useInView(stage, "-1px");
   const reduced = usePrefersReducedMotion();
-  const day = phase === "day";
+  const done = phase === "done";
 
   useEffect(() => {
     const element = stage.current;
@@ -68,10 +67,10 @@ export function Fireworks() {
   }, [inView, reduced]);
 
   useEffect(() => {
-    if (day && document.activeElement?.matches("[data-fire=handle]")) {
+    if (done && document.activeElement?.matches("[data-fire=handle]")) {
       againButton.current?.focus({ preventScroll: true });
     }
-  }, [day]);
+  }, [done]);
 
   return (
     <section
@@ -88,14 +87,8 @@ export function Fireworks() {
         <div style={EDGE}>
           <WaveEdge />
         </div>
-        <div data-fire="day" className="opacity-0" style={DAY_EDGE}>
-          <WaveEdge />
-        </div>
         <div className="absolute inset-0 overflow-clip">
-          <Seafront colors={BEACH_COLORS} sunlit />
-          <div data-fire="night" className="absolute inset-0">
-            <Seafront colors={NIGHT_COLORS} />
-          </div>
+          <Seafront colors={NIGHT_COLORS} />
           <div
             aria-hidden
             className="absolute inset-x-0 top-0 h-(--horizon) overflow-hidden"
@@ -108,14 +101,6 @@ export function Fireworks() {
                 style={{ left, top, width: size, height: size }}
               />
             ))}
-            {DAWN_RINGS.map(({ color }) => (
-              <div
-                key={color}
-                data-fire="ring"
-                className="absolute inset-0 [clip-path:circle(0px_at_50%_100%)]"
-                style={{ background: color }}
-              />
-            ))}
           </div>
           <div data-fire="sea" className="absolute inset-x-0 top-(--horizon) h-[14%]" />
           <canvas
@@ -124,11 +109,6 @@ export function Fireworks() {
             className="pointer-events-none absolute inset-0 h-full w-full"
           />
           <div data-fire="ground" aria-hidden className="absolute top-(--ground) left-1/2 size-0">
-            <div
-              data-fire="day"
-              className="absolute top-0 h-[calc(var(--size)*0.88)] w-[calc(var(--size)*0.3757)] origin-top -translate-x-1/2 -scale-y-20 -skew-x-24 opacity-0"
-              style={{ background: BEACH_COLORS.shade, clipPath: SOLE_SHAPES[0] }}
-            />
             <div
               data-fire="slipper"
               className="absolute bottom-0 h-[calc(var(--size)*0.88)] w-[calc(var(--size)*0.3757)] -translate-x-1/2 [clip-path:inset(-10%_-20%_0_-20%)]"
@@ -152,16 +132,9 @@ export function Fireworks() {
                 style={{ clipPath: SOLE_SHAPES[0] }}
               />
             </div>
-            {[BEACH_COLORS, NIGHT_COLORS].map((colors) => (
-              <div
-                key={colors.sand}
-                data-fire={colors === NIGHT_COLORS ? "night" : undefined}
-                className="absolute"
-                style={seafrontColors(colors)}
-              >
-                <Mound className="left-[calc(var(--size)*-0.33)] w-[calc(var(--size)*0.66)] max-w-none -translate-y-[45%]" />
-              </div>
-            ))}
+            <div className="absolute" style={seafrontColors(NIGHT_COLORS)}>
+              <Mound className="left-[calc(var(--size)*-0.33)] w-[calc(var(--size)*0.66)] max-w-none -translate-y-[45%]" />
+            </div>
           </div>
           <canvas
             data-fire="strap"
@@ -202,27 +175,6 @@ export function Fireworks() {
             </h2>
             <p className="mt-3 font-semibold dk:text-lead">{FIREWORKS.lead}</p>
           </div>
-          <div
-            inert={!day}
-            className={`absolute inset-x-(--gutter) top-[7%] flex flex-col items-center gap-4 text-center text-night transition-[transform,opacity] duration-700 ease-out-expo ${day ? "delay-700" : "pointer-events-none translate-y-8 opacity-0"}`}
-          >
-            <p className="font-display text-[clamp(2.4rem,6.4vw,6.5rem)] leading-display">
-              {FIREWORKS.closing}
-            </p>
-            <button
-              ref={againButton}
-              type="button"
-              onClick={() => {
-                director.current?.again();
-                stage.current
-                  ?.querySelector<HTMLElement>("[data-fire=handle]")
-                  ?.focus({ preventScroll: true });
-              }}
-              className="min-h-11 rounded-pill bg-night px-6 text-sm font-extrabold text-foam outline-night"
-            >
-              {FIREWORKS.again}
-            </button>
-          </div>
           <button
             type="button"
             data-fire="handle"
@@ -230,8 +182,32 @@ export function Fireworks() {
             aria-disabled={phase !== "night"}
             className={`absolute top-[calc(var(--ground)-var(--size)*0.2)] left-1/2 h-[calc(var(--size)*0.52)] w-[calc(var(--size)*0.62)] -translate-1/2 touch-none rounded-3xl outline-foam ${phase === "night" ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
           />
+          <div className="absolute inset-x-(--gutter) bottom-4 flex flex-col items-center gap-2 dk:grid dk:grid-cols-[1fr_auto_1fr] dk:items-center">
+            <p
+              aria-hidden={!done}
+              className={`font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-none text-foam transition-[transform,opacity] duration-500 ease-out-expo dk:col-start-2 dk:row-start-1 ${done ? "" : "translate-y-6 scale-75 opacity-0"}`}
+            >
+              {FIREWORKS.closing}
+            </p>
+            <div className="flex items-center gap-2 dk:contents">
+              <button
+                ref={againButton}
+                type="button"
+                inert={!done}
+                onClick={() => {
+                  director.current?.again();
+                  stage.current
+                    ?.querySelector<HTMLElement>("[data-fire=handle]")
+                    ?.focus({ preventScroll: true });
+                }}
+                className={`min-h-11 rounded-pill bg-night px-4 text-sm font-extrabold whitespace-nowrap text-foam outline-foam transition-opacity duration-500 dk:col-start-3 dk:justify-self-end dk:px-6 ${done ? "" : "opacity-0"}`}
+              >
+                {FIREWORKS.again}
+              </button>
+            </div>
+          </div>
           <p aria-live="polite" className="sr-only">
-            {day ? FIREWORKS.closing : shots > 0 ? LABELS[WISH_SHOTS[shots - 1].id] : ""}
+            {done ? FIREWORKS.closing : shots > 0 ? LABELS[WISH_SHOTS[shots - 1].id] : ""}
           </p>
         </div>
       </div>

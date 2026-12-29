@@ -5,8 +5,8 @@ export const FIREWORKS = {
   title: "Estilingue de chinelo",
   lead: "Puxe a tira para baixo e solte os fogos.",
   handle: "Puxar a tira e soltar os fogos",
-  closing: "Bom dia, ano novo!",
-  again: "Anoitecer de novo",
+  closing: "Virou!",
+  again: "Lançar de novo",
 } as const;
 
 export const NIGHT_COLORS = {
@@ -19,14 +19,6 @@ export const NIGHT_COLORS = {
 } as const;
 
 export const NIGHT_SKY = "#07162B";
-
-export const DAWN_RINGS = [
-  { color: "#8FD3F4", reach: 1.04 },
-  { color: "#FFC3B0", reach: 0.82 },
-  { color: "#FF9A5C", reach: 0.6 },
-  { color: "#FFC629", reach: 0.4 },
-  { color: "#FFF3C4", reach: 0.24 },
-] as const;
 
 export type Powder = { image: PairImageId; color: string; accent: string };
 

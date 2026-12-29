@@ -1,9 +1,9 @@
-import { DAWN_RINGS, FINALE_COLORS, WISH_SHOTS } from "@/data/fireworks";
+import { FINALE_COLORS, WISH_SHOTS } from "@/data/fireworks";
 import { gsap, MQ } from "@/lib/gsap";
 import { Sky, type Scene } from "./sky";
 import { KNOT, Strap, type Point } from "./strap";
 
-export type FireworkPhase = "night" | "finale" | "day";
+export type FireworkPhase = "night" | "finale" | "done";
 
 type Layer = { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D | null };
 
@@ -19,8 +19,8 @@ const SPRING = { stiffness: 620, damping: 13, settled: 0.4 } as const;
 const PULL = { reach: 0.17, least: 0.2, tap: 8, lean: 0.95, auto: 0.85 } as const;
 const FLIGHT = 0.72;
 const RELOAD = 0.4;
-const REST = 1.7;
-const FINALE = { shells: 15, gap: 0.15, tail: 1.3 } as const;
+const BARRAGE = { shells: 10, gap: 0.08, flight: 0.45, shown: 1 } as const;
+const SPARK = { every: 1.3, reach: 0.55 } as const;
 const NUDGE = { every: 2.6, seconds: 0.9, reach: 0.045 } as const;
 const AMMO_SHADOW = "rgb(7 22 43 / 0.45)";
 const STILL_AGE = 0.6;
@@ -36,7 +36,8 @@ export class FireworksDirector {
   private readonly sprites: HTMLImageElement[];
   private readonly pull: Point = { x: 0, y: 0 };
   private readonly speed: Point = { x: 0, y: 0 };
-  private readonly dawn = DAWN_RINGS.map(() => ({ reach: 0 }));
+  private glow: gsap.core.Timeline | null = null;
+  private sparkAt = 0;
   private scene: Scene = { width: 0, height: 0, horizon: 0, shore: 0 };
   private origin: Point = { x: 0, y: 0 };
   private unit = 0;
@@ -91,39 +92,45 @@ export class FireworksDirector {
     handle.removeEventListener("click", this.tap);
     gsap.ticker.remove(this.tick);
     this.watcher.disconnect();
-    gsap.killTweensOf([this.pull, ...this.dawn]);
+    gsap.killTweensOf(this.pull);
     this.context.revert();
-    this.all("ring").forEach((ring) => {
-      ring.style.clipPath = "";
-    });
   }
 
   setActive(active: boolean): void {
     this.active = active;
+    this.glow?.paused(!active);
   }
 
   again(): void {
-    if (this.phase !== "day") return;
+    if (this.phase !== "done") return;
+    this.quiet();
     this.count = 0;
-    this.loadedAt = this.clock + 0.9;
-    this.restAt = null;
+    this.loadedAt = this.clock + RELOAD;
     this.quietSince = this.clock;
-    this.sky.clear();
     this.setPhase("night");
     this.callbacks.onShot(0);
+    this.hideWords();
+  }
+
+  private quiet(): void {
+    this.queue = [];
+    this.restAt = null;
+    this.sky.clear();
+    this.glow?.kill();
+    this.glow = null;
+    this.dirty = true;
+  }
+
+  private hideWords(): void {
     this.context.add(() => {
-      const seconds = this.still ? 0 : 0.9;
-      gsap.to(this.all("night"), { opacity: 1, duration: seconds });
-      gsap.to(this.all("day"), { opacity: 0, duration: seconds });
-      gsap.to(this.dawn, {
-        reach: 0,
-        duration: seconds,
-        stagger: { each: this.still ? 0 : 0.07, from: "end" },
-        ease: "power2.in",
-        onUpdate: this.paintDawn,
-        onComplete: this.paintDawn,
+      gsap.to(this.all("word"), {
+        scale: 0,
+        autoAlpha: 0,
+        duration: this.still ? 0 : 0.25,
+        ease: "back.in(2)",
+        stagger: this.still ? 0 : 0.03,
+        overwrite: true,
       });
-      gsap.set(this.all("word"), { autoAlpha: 0 });
     });
   }
 
@@ -173,7 +180,6 @@ export class FireworksDirector {
       canvas.height = Math.round(height * density);
       ctx?.setTransform(density, 0, 0, density, 0, 0);
     }
-    this.paintDawn();
     this.dirty = true;
   };
 
@@ -278,10 +284,8 @@ export class FireworksDirector {
     const index = this.count;
     const shot = WISH_SHOTS[index];
     const from = this.knot;
-    const { width, height } = this.scene;
     const strength = clamp(0, 1, power * 1.12);
-    const spot = this.wide ? shot.wide : shot.tall;
-    const target = { x: (spot.x / 100) * width, y: (spot.y / 100) * height };
+    const target = this.spotOf(index);
     this.count += 1;
     const last = this.count >= WISH_SHOTS.length;
     this.loadedAt = last ? null : this.clock + RELOAD;
@@ -301,7 +305,7 @@ export class FireworksDirector {
       });
     }
     this.letGo();
-    if (last) this.restAt = this.clock + FLIGHT + REST;
+    if (last) this.restAt = this.clock + (this.still ? 0 : FLIGHT);
   }
 
   private get blast(): number {
@@ -337,16 +341,31 @@ export class FireworksDirector {
     this.restAt = null;
     this.loadedAt = null;
     this.setPhase("finale");
+    this.barrage();
+  }
+
+  private barrage(): void {
+    const hidden = this.all("word").filter((word) => Number(gsap.getProperty(word, "opacity")) < 1);
+    this.context.add(() => {
+      if (!hidden.length) return;
+      gsap.to(hidden, {
+        overwrite: true,
+        autoAlpha: 1,
+        scale: 1,
+        duration: this.still ? 0 : 0.5,
+        ease: "back.out(2)",
+      });
+    });
     if (this.still) {
-      this.rise();
+      this.setPhase("done");
       return;
     }
     const { width, height, horizon } = this.scene;
-    for (let i = 0; i < FINALE.shells; i++) {
+    for (let i = 0; i < BARRAGE.shells; i++) {
       this.queue.push({
-        at: this.clock + i * FINALE.gap,
+        at: this.clock + i * BARRAGE.gap,
         act: () => {
-          const across = ((i * 7) % FINALE.shells) / (FINALE.shells - 1);
+          const across = ((i * 7) % BARRAGE.shells) / (BARRAGE.shells - 1);
           const to = {
             x: width * (0.08 + across * 0.84),
             y: random(height * 0.08, horizon * 0.72),
@@ -357,56 +376,43 @@ export class FireworksDirector {
             from: { x: width / 2 + (to.x - width / 2) * 0.6, y: horizon },
             to,
             born: this.clock,
-            seconds: 0.5,
+            seconds: BARRAGE.flight,
             sprite: null,
             size: this.ammoSize * 0.6,
-            land: () => this.sky.burst(to, this.blast * random(0.6, 1.05), powder, this.clock),
+            land: () => this.sky.burst(to, this.blast * random(0.6, 1), powder, this.clock),
           });
         },
       });
     }
-    this.queue.push({
-      at: this.clock + FINALE.shells * FINALE.gap + FINALE.tail,
-      act: () => this.rise(),
-    });
+    this.queue.push({ at: this.clock + BARRAGE.shown, act: () => this.shine() });
   }
 
-  private rise(): void {
-    this.setPhase("day");
-    if (this.still) {
-      this.sky.clear();
-      this.dirty = true;
-    }
+  private shine(): void {
+    this.setPhase("done");
+    this.sparkAt = this.clock + SPARK.every;
     this.context.add(() => {
-      const seconds = this.still ? 0 : 1.5;
-      gsap.to(this.all("night"), { opacity: 0, duration: seconds, ease: "power1.inOut" });
-      gsap.to(this.all("day"), { opacity: 1, duration: seconds, ease: "power1.inOut" });
-      gsap.to(this.all("word"), {
-        scale: this.still ? 1 : 0,
-        autoAlpha: 0,
-        duration: this.still ? 0 : 0.35,
-        ease: "back.in(2)",
-        stagger: this.still ? 0 : 0.05,
-      });
-      gsap.to(this.dawn, {
-        reach: (i: number) => DAWN_RINGS[i].reach,
-        duration: seconds,
-        stagger: this.still ? 0 : 0.16,
-        ease: "back.out(1.15)",
-        onUpdate: this.paintDawn,
-        onComplete: this.paintDawn,
+      this.glow = gsap.timeline({ repeat: -1, repeatDelay: 1.4 }).to(this.all("word"), {
+        keyframes: { scale: [1, 1.12, 1], easeEach: "sine.inOut" },
+        duration: 0.6,
+        stagger: 0.14,
       });
     });
   }
 
-  private readonly paintDawn = (): void => {
-    const { width, horizon } = this.scene;
-    const full = Math.hypot(width / 2, horizon);
-    this.all("ring").forEach((ring, i) => {
-      const radius = Math.max(0, this.dawn[i].reach) * full;
-      ring.style.clipPath = `circle(${radius.toFixed(1)}px at 50% 100%)`;
-    });
-  };
+  private spark(): void {
+    if (this.still || this.phase !== "done") return;
+    if (this.clock < this.sparkAt) return;
+    this.sparkAt = this.clock + SPARK.every;
+    const { width, height, horizon } = this.scene;
+    const at = { x: random(0.06, 0.94) * width, y: random(height * 0.08, horizon * 0.8) };
+    this.sky.burst(at, this.blast * SPARK.reach, random([...FINALE_COLORS]), this.clock);
+  }
+
+  private spotOf(index: number): Point {
+    const { wide, tall } = WISH_SHOTS[index];
+    const spot = this.wide ? wide : tall;
+    return { x: (spot.x / 100) * this.scene.width, y: (spot.y / 100) * this.scene.height };
+  }
 
   private readonly tick = (_time: number, delta: number): void => {
     if (!this.active) return;
@@ -419,6 +425,7 @@ export class FireworksDirector {
     if (!this.still) this.sky.update(this.clock);
     this.spring(step);
     this.nudge();
+    this.spark();
     const loading = this.loadedAt !== null && this.clock < this.loadedAt + 0.5;
     if (this.dirty || loading || this.springing || (this.sky.busy && !this.still)) this.draw();
   };
