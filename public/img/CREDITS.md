@@ -59,6 +59,12 @@ reconstruída com trechos da própria imagem, e o relevo é estimado pela luz da
 Marca registrada da Havaianas, usada só para identificar o conceito. Vetor do cabeçalho de https://havaianas.com.br, consultado
 em 2026-12-26 e guardado em `src/data/brand-logo.ts`, sem a assinatura "Original do Brasil desde 1962".
 
+## Ícones do navegador
+
+Marca registrada da Havaianas, usada só para identificar o conceito. `favicon.png` do site oficial
+(https://havaianas.com.br/cdn/shop/files/favicon.png), baixado em 2026-12-29: `src/app/icon.png` (32×32) e
+`src/app/apple-icon.png` (144×144, o maior tamanho disponível).
+
 ## Dublê do chinelo (abertura da hero)
 
 `chinelo/duble/branco-largo.webp` e `chinelo/duble/branco-alto.webp`: capturas do próprio chinelo 3D do site, geradas por
