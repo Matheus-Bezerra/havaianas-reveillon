@@ -17,7 +17,7 @@ export type Wish = {
   verifiedAt: string;
   color: string;
   on: string;
-  image: PairImageId;
+  image: FullPairId;
 };
 
 export type ImageAsset = {
@@ -27,7 +27,7 @@ export type ImageAsset = {
 };
 
 export type PairImages = {
-  pair: ImageAsset;
+  pair?: ImageAsset;
   single: ImageAsset;
 };
 
@@ -80,5 +80,7 @@ export type PairImageId =
   | "brasil-logo-verde"
   | "surfer-coast-novo-grafite"
   | "top-glow-creme";
+
+export type FullPairId = Exclude<PairImageId, "top-glow-creme">;
 
 export type AudienceId = "mulher" | "homem" | "infantil" | "kits";

@@ -8,11 +8,7 @@ Recortes feitos por `pnpm images:process` a partir dos originais baixados por `p
 
 | Arquivo | Produto | Cor | Página | Imagem | Original | Data |
 |---|---|---|---|---|---|---|
-| top-branco | Chinelo Havaianas Top | Branco | https://havaianas.com.br/products/chinelo-havaianas-top-4000029-0001 | https://havaianas.com.br/cdn/shop/files/4000029-top-0001-0_9b3d2fce-8d29-4003-8c32-63a8852cdaa5.jpg | 1080×1080 | 2026-12-26 |
-| top-amarelo-pop | Chinelo Havaianas Top | Amarelo Pop | https://havaianas.com.br/products/chinelo-havaianas-top-4000029-1740 | https://havaianas.com.br/cdn/shop/files/4000029-top-1740-0_f7e3bd70-7b75-4091-8a36-ef3650af02e4.jpg | 1080×1080 | 2026-12-26 |
 | top-vermelho-apache | Chinelo Havaianas Top | Vermelho Apache | https://havaianas.com.br/products/chinelo-havaianas-top-4000029-1440 | https://havaianas.com.br/cdn/shop/files/4000029-1440-top-0.png | 1400×1400 | 2026-12-26 |
-| top-verde-patria | Chinelo Havaianas Top | Verde Pátria | https://havaianas.com.br/products/chinelo-havaianas-top-4000029-2703 | https://havaianas.com.br/cdn/shop/files/4000029-top-2703-0_28bc6d2a-3b26-49a9-8ac5-e21c68e5cb8b.jpg | 1080×1080 | 2026-12-26 |
-| top-max-comfort-branco | Chinelo Havaianas Top Max Comfort | Branco | https://havaianas.com.br/products/chinelo-havaianas-top-max-comfort-4148608_7854 | https://havaianas.com.br/cdn/shop/files/4148608-7854-top-max-comfort-0.png | 1400×1400 | 2026-12-26 |
 | top-glow-creme | Chinelo Havaianas Top Glow | Creme | https://havaianas.com.br/products/chinelo-havaianas-top-glow-4150163_9256 | https://havaianas.com.br/cdn/shop/files/4150163-9256-top-glow-0.png | 1400×1400 | 2026-12-26 |
 | surfer-coast-novo-grafite | Chinelo Havaianas Surfer Coast | Novo Grafite | https://havaianas.com.br/products/chinelo-havaianas-surfer-coast-4150257_0790 | https://havaianas.com.br/cdn/shop/files/4150257-0790-surfer-coast-0.png | 1400×1400 | 2026-12-26 |
 | brasil-logo-azul | Chinelo Havaianas Brasil Logo | Azul Naval | https://havaianas.com.br/products/chinelo-havaianas-brasil-logo-4110850-2711 | https://havaianas.com.br/cdn/shop/files/4110850-brasil-logo-2711-0_a72664d2-aa68-489b-9e3a-0aa0e613ea62.jpg | 1080×1080 | 2026-12-27 |

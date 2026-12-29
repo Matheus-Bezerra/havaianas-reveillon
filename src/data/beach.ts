@@ -1,5 +1,5 @@
 import { OFFICIAL } from "./links";
-import type { PairImageId } from "./types";
+import type { FullPairId } from "./types";
 
 export const BEACH = {
   id: "pares",
@@ -30,7 +30,7 @@ export const BALL_COLORS = { skin: "#FFFFFF", patch: "#07162B", shade: "#07162B2
 type Spot = { x: number; y: number; depth: number };
 
 export type BeachPair = {
-  image: PairImageId;
+  image: FullPairId;
   product: string;
   colorName: string;
   href: string;
