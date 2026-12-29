@@ -124,4 +124,14 @@ export const AUDIENCE_PRODUCTS = [
   },
 ];
 
+export const ROW_SOLES = {
+  "surfer-coast-novo-grafite": "#C9B594",
+  "brasil-logo-azul": "#2B3C9B",
+  "brasil-logo-amarelo-pop": "#F8B22C",
+  "brasil-logo-branco": "#D9DAD3",
+  "top-vermelho-apache": "#C8404A",
+  "brasil-logo-verde": "#217C3E",
+  "top-glow-creme": "#E9DDB0",
+};
+
 export const HERO_VIEWS = { top: "chinelo-cima", sole: "chinelo-sola" };

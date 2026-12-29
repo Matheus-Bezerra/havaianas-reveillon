@@ -37,6 +37,11 @@ Havaianas Brasil Logo Branco. Geradas por `pnpm images:hero`.
 | chinelo/chinelo-cima | De cima | Um pé recortado da foto oficial brasil-logo-branco |
 | chinelo/chinelo-sola | Sola | Desenhada por script sobre o contorno: não há foto oficial da sola, então a textura é ilustrativa |
 
+### Solas do rodapé
+
+`chinelo/solas/*.webp`: desenhadas por `pnpm images:soles`, uma por cor, sobre o contorno do brasil-logo-branco. Não há foto
+oficial da sola, então a textura e a cor são ilustrativas.
+
 ### Texturas do chinelo 3D
 
 Feitas por `pnpm images:slipper` a partir das duas vistas acima. A parte da palmilha escondida pela tira é

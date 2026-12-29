@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Bagel_Fat_One, Manrope } from "next/font/google";
-import { Footer } from "@/components/Footer";
+import { Footer } from "@/components/footer/Footer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { NAV, SITE } from "@/data/site";
 import { THEMES } from "@/data/themes";
