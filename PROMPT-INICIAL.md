@@ -45,7 +45,7 @@ Um desejo por tela: PAZ, DINHEIRO, PAIXÃO e ESPERANÇA, cada um com fundo na su
 "Quero a minha", que abre a página oficial daquele par em outra aba. Conforme a rolagem, o par sai andando, um pé depois
 do outro, e o próximo chega andando: para o lado no desktop, de baixo para cima no celular. A seção entra por cima da hero
 com a borda ondulada. Também dá para arrastar para o lado. Sem bolinhas nem miniaturas. Branco, amarelo e verde são o Brasil Logo, com a bandeirinha; o vermelho é o Top.
-A água em shader (src/components/sea/Water.tsx) era para as 7 ondas e hoje não é usada; a primeira versão está em
+A água em shader, pensada para as 7 ondas, foi removida depois da F8; a primeira versão está em
 assets/referencia/f4-mar-original.tar.gz.
 
 ## F5 · Pares para a virada

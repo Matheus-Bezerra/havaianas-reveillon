@@ -132,13 +132,17 @@ const entries = await Promise.all(
     if (product.cut) await cutWhite(image, product.cut);
     const { width, height } = image;
     const gap = gapBetweenFeet(image);
-    const pair = await exportWebp(image, { left: 0, top: 0, width, height }, `${product.id}-par`);
+    const pair = product.singleOnly
+      ? undefined
+      : await exportWebp(image, { left: 0, top: 0, width, height }, `${product.id}-par`);
     const single = await exportWebp(
       image,
       { left: 0, top: 0, width: gap, height },
       `${product.id}-pe`,
     );
-    console.log(`✓ ${product.id} ${pair.width}×${pair.height} · cor iluminada ${litColor(image)}`);
+    console.log(
+      `✓ ${product.id} ${single.width}×${single.height} · cor iluminada ${litColor(image)}`,
+    );
     return [product.id, { pair, single }];
   }),
 );
