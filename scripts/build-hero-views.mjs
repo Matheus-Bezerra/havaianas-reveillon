@@ -36,8 +36,8 @@ await sharp(top).toFile(path.join(HERO_DIR, `${HERO_VIEWS.top}.png`));
 
 const shape = await sharp(top).flop().ensureAlpha().extractChannel(3).raw().toBuffer();
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE.width}" height="${SIZE.height}"><rect width="100%" height="100%" fill="${SOLE_COLOR}"/>${dots}${plugs}</svg>`;
-await sharp(Buffer.from(svg))
-  .removeAlpha()
+const paint = await sharp(Buffer.from(svg)).removeAlpha().raw().toBuffer();
+await sharp(paint, { raw: { ...SIZE, channels: 3 } })
   .joinChannel(shape, { raw: { ...SIZE, channels: 1 } })
   .png()
   .toFile(path.join(HERO_DIR, `${HERO_VIEWS.sole}.png`));
