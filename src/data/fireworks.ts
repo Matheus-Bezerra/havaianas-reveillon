@@ -1,3 +1,4 @@
+import { DUSK_COLORS } from "./audience";
 import type { PairImageId, WishId } from "./types";
 
 export const FIREWORKS = {
@@ -10,12 +11,12 @@ export const FIREWORKS = {
 } as const;
 
 export const NIGHT_COLORS = {
-  water: "#123A66",
-  foam: "#B9CBE6",
-  sand: "#4C5A80",
-  wet: "#3A4769",
-  mound: "#6B7AA3",
-  shade: "#36425F",
+  water: "#1B5C96",
+  foam: DUSK_COLORS.foam,
+  sand: DUSK_COLORS.sand,
+  wet: DUSK_COLORS.wet,
+  mound: "#F2DBB4",
+  shade: "#C59A66",
 } as const;
 
 export const NIGHT_SKY = "#07162B";
