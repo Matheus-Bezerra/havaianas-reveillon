@@ -12,6 +12,7 @@
     "images:download": "node scripts/download-images.mjs",
     "images:process": "node scripts/process-images.mjs && prettier --write src/data/images.ts",
     "images:hero": "node scripts/build-hero-views.mjs",
+    "images:share": "node scripts/render-share-image.mjs",
     "images:soles": "node scripts/build-row-soles.mjs",
     "images:slipper": "node scripts/process-slipper.mjs && prettier --write src/data/slipper-scan.ts"
   },
