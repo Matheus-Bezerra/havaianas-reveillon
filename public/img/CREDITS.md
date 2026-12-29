@@ -52,6 +52,7 @@ reconstruída com trechos da própria imagem, e o relevo é estimado pela luz da
 | chinelo/3d/palmilha e palmilha-relevo | chinelo-cima |
 | chinelo/3d/tira e tira-relevo | chinelo-cima |
 | chinelo/3d/sola e sola-relevo | chinelo-sola |
+| chinelo/3d/leve/* | As mesmas texturas com metade do tamanho, para telas com menos de 900 px |
 
 ## Logo
 

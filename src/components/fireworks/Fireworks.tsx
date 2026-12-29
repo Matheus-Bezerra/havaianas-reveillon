@@ -13,6 +13,7 @@ import { useInView } from "@/hooks/useInView";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { SOLE_SHAPES } from "@/lib/beach/goal";
 import { FireworksDirector, type FireworkPhase } from "@/lib/fireworks/director";
+import { LIGHT_SCREEN, lightTexture } from "@/lib/slipper/textures";
 import { Seafront, seafrontColors } from "./Seafront";
 
 const LABELS = Object.fromEntries(WISHES.map(({ id, label }) => [id, label]));
@@ -120,17 +121,20 @@ export function Fireworks() {
                   style={{ clipPath: SOLE_SHAPES[0], background: color, translate: shift }}
                 />
               ))}
-              <Image
-                src={SLIPPER_SCAN.textures.footbed}
-                alt=""
-                width={1024}
-                height={2048}
-                crossOrigin="anonymous"
-                unoptimized
-                draggable={false}
-                className="absolute top-0 h-(--size) w-full max-w-none rotate-180 brightness-[1.2]"
-                style={{ clipPath: SOLE_SHAPES[0] }}
-              />
+              <picture>
+                <source media={LIGHT_SCREEN} srcSet={lightTexture(SLIPPER_SCAN.textures.footbed)} />
+                <Image
+                  src={SLIPPER_SCAN.textures.footbed}
+                  alt=""
+                  width={1024}
+                  height={2048}
+                  crossOrigin="anonymous"
+                  unoptimized
+                  draggable={false}
+                  className="absolute top-0 h-(--size) w-full max-w-none rotate-180 brightness-[1.2]"
+                  style={{ clipPath: SOLE_SHAPES[0] }}
+                />
+              </picture>
             </div>
             <div className="absolute" style={seafrontColors(NIGHT_COLORS)}>
               <Mound className="left-[calc(var(--size)*-0.33)] w-[calc(var(--size)*0.66)] max-w-none -translate-y-[45%]" />

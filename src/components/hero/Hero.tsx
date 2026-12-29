@@ -12,6 +12,7 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useWebGL } from "@/hooks/useWebGL";
 import { createActor } from "@/lib/hero/actor";
 import { HeroDirector } from "@/lib/hero/director";
+import { FULL_SCREEN, LIGHT_SCREEN, lightTexture } from "@/lib/slipper/textures";
 import { themeStyle } from "@/lib/theme";
 import { Backdrop, SIDE_THEMES } from "./Backdrop";
 import { FlyingSlippers } from "./FlyingSlippers";
@@ -38,7 +39,9 @@ export function Hero() {
   const { title, scene } = HERO[side];
 
   for (const texture of Object.values(SLIPPER_SCAN.textures)) {
-    preload(texture, { as: "image", crossOrigin: "anonymous" });
+    const shared = { as: "image", crossOrigin: "anonymous" } as const;
+    preload(texture, { ...shared, media: FULL_SCREEN });
+    preload(lightTexture(texture), { ...shared, media: LIGHT_SCREEN });
   }
 
   useEffect(() => {
