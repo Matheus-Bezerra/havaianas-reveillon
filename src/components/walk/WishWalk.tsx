@@ -34,7 +34,12 @@ export function WishWalk() {
         className="touch-pan-y overflow-clip motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh motion-safe:min-h-[30rem] motion-safe:cursor-grab motion-safe:active:cursor-grabbing short:motion-safe:min-h-0"
       >
         {WISHES.map((wish, i) => (
-          <WishSlide key={wish.id} wish={wish} first={i === 0} />
+          <WishSlide
+            key={wish.id}
+            wish={wish}
+            first={i === 0}
+            onFocus={() => goTo(i, WISHES.length)}
+          />
         ))}
       </div>
     </section>

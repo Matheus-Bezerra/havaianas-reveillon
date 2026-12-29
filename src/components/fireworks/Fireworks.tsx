@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Mound } from "@/components/beach/Mound";
 import { WaveEdge } from "@/components/sea/WaveEdge";
@@ -123,13 +123,10 @@ export function Fireworks() {
               ))}
               <picture>
                 <source media={LIGHT_SCREEN} srcSet={lightTexture(SLIPPER_SCAN.textures.footbed)} />
-                <Image
+                <img
                   src={SLIPPER_SCAN.textures.footbed}
                   alt=""
-                  width={1024}
-                  height={2048}
                   crossOrigin="anonymous"
-                  unoptimized
                   draggable={false}
                   className="absolute top-0 h-(--size) w-full max-w-none rotate-180 brightness-[1.2]"
                   style={{ clipPath: SOLE_SHAPES[0] }}
