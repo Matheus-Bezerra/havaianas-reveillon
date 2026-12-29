@@ -16,7 +16,7 @@ const { clamp, random } = gsap.utils;
 const SCAN_HEIGHT = 1400;
 const BURIED = 0.12;
 const SPRING = { stiffness: 620, damping: 13, settled: 0.4 } as const;
-const PULL = { reach: 0.17, least: 0.2, tap: 8, lean: 0.95, auto: 0.85 } as const;
+const PULL = { reach: 0.17, least: 0.2, tap: 8, lean: 0.95, auto: 0.85, firm: 0.7 } as const;
 const FLIGHT = 0.72;
 const RELOAD = 0.4;
 const BARRAGE = { shells: 10, gap: 0.08, flight: 0.45, shown: 1 } as const;
@@ -49,7 +49,8 @@ export class FireworksDirector {
   private loadedAt: number | null = 0;
   private restAt: number | null = null;
   private quietSince = 0;
-  private grab: { id: number; from: Point; moved: boolean } | null = null;
+  private grab: { id: number; start: Point; from: Point; moved: boolean } | null = null;
+  private swallowClick = false;
   private held = false;
   private moving = false;
   private springing = false;
@@ -76,20 +77,28 @@ export class FireworksDirector {
     this.watcher.observe(root);
     const handle = this.one("handle");
     handle.addEventListener("pointerdown", this.press);
-    handle.addEventListener("pointermove", this.drag);
-    handle.addEventListener("pointerup", this.drop);
-    handle.addEventListener("pointercancel", this.cancel);
+    handle.addEventListener("lostpointercapture", this.drop);
+    handle.addEventListener("dragstart", this.stay);
     handle.addEventListener("click", this.tap);
+    window.addEventListener("pointermove", this.drag);
+    window.addEventListener("pointerup", this.drop);
+    window.addEventListener("pointercancel", this.cancel);
+    window.addEventListener("mouseup", this.finish);
+    window.addEventListener("blur", this.finish);
     gsap.ticker.add(this.tick);
   }
 
   destroy(): void {
     const handle = this.one("handle");
     handle.removeEventListener("pointerdown", this.press);
-    handle.removeEventListener("pointermove", this.drag);
-    handle.removeEventListener("pointerup", this.drop);
-    handle.removeEventListener("pointercancel", this.cancel);
+    handle.removeEventListener("lostpointercapture", this.drop);
+    handle.removeEventListener("dragstart", this.stay);
     handle.removeEventListener("click", this.tap);
+    window.removeEventListener("pointermove", this.drag);
+    window.removeEventListener("pointerup", this.drop);
+    window.removeEventListener("pointercancel", this.cancel);
+    window.removeEventListener("mouseup", this.finish);
+    window.removeEventListener("blur", this.finish);
     gsap.ticker.remove(this.tick);
     this.watcher.disconnect();
     gsap.killTweensOf(this.pull);
@@ -202,21 +211,43 @@ export class FireworksDirector {
     return this.phase === "night" && this.loaded && !this.held;
   }
 
+  private get grabbable(): boolean {
+    return this.phase === "night" && this.loadedAt !== null && !this.held;
+  }
+
   private readonly press = (event: PointerEvent): void => {
-    if (event.button !== 0 || !this.ready) return;
+    if (event.button !== 0) return;
+    if (event.pointerId === this.grab?.id) this.finish();
+    this.swallowClick = !this.grabbable;
+    if (!this.grabbable) return;
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    this.grab = { id: event.pointerId, from: { x: event.clientX, y: event.clientY }, moved: false };
+    this.grab = {
+      id: event.pointerId,
+      start: { x: event.clientX, y: event.clientY },
+      from: { x: event.clientX - this.pull.x, y: event.clientY - this.pull.y },
+      moved: false,
+    };
     this.hold();
   };
 
   private readonly drag = (event: PointerEvent): void => {
     if (!this.grab || event.pointerId !== this.grab.id) return;
+    if (event.buttons === 0) {
+      this.finish();
+      return;
+    }
     const x = event.clientX - this.grab.from.x;
     const y = event.clientY - this.grab.from.y;
-    if (Math.hypot(x, y) > PULL.tap) this.grab.moved = true;
+    const { start } = this.grab;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > PULL.tap) {
+      this.grab.moved = true;
+    }
+    if (!this.grab.moved) return;
     const down = Math.max(0, y);
     const length = Math.hypot(x, down);
-    const kept = this.reach * (1 - Math.exp(-length / this.reach));
+    const firm = this.reach * PULL.firm;
+    const soft = this.reach - firm;
+    const kept = length <= firm ? length : firm + soft * (1 - Math.exp((firm - length) / soft));
     const angle = clamp(-PULL.lean, PULL.lean, Math.atan2(x, down));
     this.pull.x = Math.sin(angle) * kept;
     this.pull.y = Math.cos(angle) * kept;
@@ -224,19 +255,32 @@ export class FireworksDirector {
   };
 
   private readonly drop = (event: PointerEvent): void => {
-    if (!this.grab || event.pointerId !== this.grab.id) return;
-    const { moved } = this.grab;
-    this.grab = null;
-    if (moved) this.release();
-    else this.held = false;
+    if (event.pointerId === this.grab?.id) this.finish();
   };
 
-  private readonly cancel = (): void => {
+  private readonly finish = (): void => {
+    if (!this.grab) return;
+    const { moved } = this.grab;
+    this.grab = null;
+    this.swallowClick = moved;
+    if (moved) this.release();
+    else this.letGo();
+  };
+
+  private readonly stay = (event: DragEvent): void => {
+    event.preventDefault();
+  };
+
+  private readonly cancel = (event: PointerEvent): void => {
+    if (event.pointerId !== this.grab?.id) return;
     this.grab = null;
     this.letGo();
   };
 
-  private readonly tap = (): void => {
+  private readonly tap = (event: MouseEvent): void => {
+    const swallowed = this.swallowClick && event.detail > 0;
+    this.swallowClick = false;
+    if (swallowed) return;
     if (this.moving || !this.ready || Math.hypot(this.pull.x, this.pull.y) > PULL.tap * 2) return;
     this.hold();
     this.moving = true;
@@ -277,7 +321,7 @@ export class FireworksDirector {
 
   private release(): void {
     const power = Math.hypot(this.pull.x, this.pull.y) / this.reach;
-    if (power < PULL.least) {
+    if (power < PULL.least || !this.loaded) {
       this.letGo();
       return;
     }

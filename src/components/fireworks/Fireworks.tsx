@@ -180,9 +180,9 @@ export function Fireworks() {
             data-fire="handle"
             aria-label={FIREWORKS.handle}
             aria-disabled={phase !== "night"}
-            className={`absolute top-[calc(var(--ground)-var(--size)*0.2)] left-1/2 h-[calc(var(--size)*0.52)] w-[calc(var(--size)*0.62)] -translate-1/2 touch-none rounded-3xl outline-foam ${phase === "night" ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
+            className={`absolute top-[calc(var(--ground)-var(--size)*0.15)] left-1/2 h-[calc(var(--size)*0.62)] w-[calc(var(--size)*0.8)] -translate-1/2 touch-none rounded-3xl outline-foam ${phase === "night" ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
           />
-          <div className="absolute inset-x-(--gutter) bottom-4 flex flex-col items-center gap-2 dk:grid dk:grid-cols-[1fr_auto_1fr] dk:items-center">
+          <div className="pointer-events-none absolute inset-x-(--gutter) bottom-4 flex flex-col items-center gap-2 dk:grid dk:grid-cols-[1fr_auto_1fr] dk:items-center">
             <p
               aria-hidden={!done}
               className={`font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-none text-foam transition-[transform,opacity] duration-500 ease-out-expo dk:col-start-2 dk:row-start-1 ${done ? "" : "translate-y-6 scale-75 opacity-0"}`}
@@ -200,7 +200,7 @@ export function Fireworks() {
                     ?.querySelector<HTMLElement>("[data-fire=handle]")
                     ?.focus({ preventScroll: true });
                 }}
-                className={`min-h-11 rounded-pill bg-night px-4 text-sm font-extrabold whitespace-nowrap text-foam outline-foam transition-opacity duration-500 dk:col-start-3 dk:justify-self-end dk:px-6 ${done ? "" : "opacity-0"}`}
+                className={`pointer-events-auto min-h-11 rounded-pill bg-night px-4 text-sm font-extrabold whitespace-nowrap text-foam outline-foam transition-opacity duration-500 dk:col-start-3 dk:justify-self-end dk:px-6 ${done ? "" : "opacity-0"}`}
               >
                 {FIREWORKS.again}
               </button>
