@@ -85,7 +85,7 @@ export function Beach() {
         id={BEACH.id}
         data-offscreen={inView ? undefined : ""}
         onClick={handleSand}
-        className="relative h-svh min-h-[38rem] bg-(--sand) text-(--ink) select-none [--show:min(38svh,72vw)] data-offscreen:**:[animation-play-state:paused] dk:[--show:min(46svh,34vw)]"
+        className="relative h-svh min-h-[38rem] bg-(--sand) text-(--ink) select-none [--show:min(38svh,72vw)] data-offscreen:**:[animation-play-state:paused] dk:[--show:min(46svh,34vw)] short:min-h-0 short:[--show:min(52svh,30vw)]"
       >
         <WaveEdge />
         <div className="absolute inset-0 overflow-clip">
@@ -149,7 +149,7 @@ export function Beach() {
               </li>
             ))}
           </ul>
-          <div className="pointer-events-none absolute inset-x-(--gutter) top-[4%] z-10 flex flex-col items-center gap-4 text-center text-(--foam) dk:top-[5%] dk:flex-row dk:justify-between dk:text-left">
+          <div className="pointer-events-none absolute inset-x-(--gutter) top-[4%] z-10 flex flex-col items-center gap-4 text-center text-(--foam) dk:top-[5%] dk:flex-row dk:justify-between dk:text-left short:flex-row short:justify-between short:text-left">
             <div>
               <h2
                 id="pares-titulo"

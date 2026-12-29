@@ -23,7 +23,7 @@ export function LastTurn() {
       </div>
       <div
         aria-hidden
-        className="flex justify-center gap-[calc(var(--tall)*0.07)] [--tall:min(46svh,62vw)] dk:[--tall:min(44svh,30vw)]"
+        className="flex justify-center gap-[calc(var(--tall)*0.07)] [--tall:min(46svh,62vw)] dk:[--tall:min(44svh,30vw)] short:[--tall:52svh]"
       >
         {FOOTER_ROW.map(({ image, wideOnly }) => {
           const { single } = PAIR_IMAGES[image];

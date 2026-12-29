@@ -16,13 +16,13 @@ export function Towel({ pair, title, onClose }: TowelProps) {
   const { bg, stripe, fg } = pair.towel;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 grid translate-y-[3%] place-items-center dk:translate-y-[2%]">
+    <div className="pointer-events-none absolute inset-0 z-20 grid translate-y-[3%] place-items-center dk:translate-y-[2%] short:translate-y-[8%]">
       <div
         id="canga"
         data-beach="towel"
         role="group"
         aria-labelledby="canga-titulo"
-        className="pointer-events-auto invisible relative flex w-[min(86vw,24rem)] -rotate-2 flex-col items-center bg-(--towel) px-5 py-10 text-(--ink) shadow-[0_10px_0_var(--shade)] dk:w-[min(62vw,58rem)] dk:flex-row dk:gap-[3vw] dk:px-[3vw] dk:py-14"
+        className="pointer-events-auto invisible relative flex w-[min(86vw,24rem)] -rotate-2 flex-col items-center bg-(--towel) px-5 py-10 text-(--ink) shadow-[0_10px_0_var(--shade)] dk:w-[min(62vw,58rem)] dk:flex-row dk:gap-[3vw] dk:px-[3vw] dk:py-14 short:w-[min(80vw,40rem)] short:flex-row short:gap-6 short:px-5 short:py-8"
         style={{ "--towel": bg, "--stripe": stripe, "--ink": fg } as CSSProperties}
       >
         {EDGES.map((edge) => (
@@ -59,10 +59,10 @@ export function Towel({ pair, title, onClose }: TowelProps) {
             </div>
           ))}
         </div>
-        <div className="mt-4 flex flex-col items-center gap-3 text-center dk:mt-0 dk:items-start dk:gap-5 dk:text-left">
+        <div className="mt-4 flex flex-col items-center gap-3 text-center dk:mt-0 dk:items-start dk:gap-5 dk:text-left short:mt-0 short:items-start short:gap-2 short:text-left">
           <h3 ref={title} id="canga-titulo" tabIndex={-1} className="outline-none">
             <span className="block text-sm font-bold dk:text-base">{pair.product}</span>
-            <span className="block font-display text-[clamp(2rem,4.6vw,4.75rem)] leading-[0.95]">
+            <span className="block font-display text-[clamp(2rem,4.6vw,4.75rem)] leading-[0.95] short:text-[9svh]">
               {pair.colorName}
             </span>
           </h3>

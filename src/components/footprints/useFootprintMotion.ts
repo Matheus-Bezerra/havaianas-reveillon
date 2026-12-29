@@ -45,8 +45,8 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
       });
       const mm = gsap.matchMedia();
 
-      mm.add({ motion: MQ.motion, reduced: MQ.reduced, desktop: MQ.desktop }, (context) => {
-        const { motion, desktop } = context.conditions as Record<string, boolean>;
+      mm.add({ motion: MQ.motion, reduced: MQ.reduced, spread: MQ.spread }, (context) => {
+        const { motion, spread } = context.conditions as Record<string, boolean>;
         const state = { progress: motion ? 0 : 1 };
         const sea = { tide: 0 };
         let flooded = false;
@@ -57,7 +57,7 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
           walkers.forEach((walker) => {
             const { data, spot, prints } = walker;
             const target = spot.getBoundingClientRect();
-            const route = desktop ? data.wideRoute : data.tallRoute;
+            const route = spread ? data.wideRoute : data.tallRoute;
             const [from, leave, arrive] = route.map(({ x, y }) => ({
               x: (x / 100) * box.width,
               y: (y / 100) * box.height,

@@ -19,7 +19,7 @@ export function goalPlace({ wide, tall }: BeachPair): CSSProperties {
 }
 
 export const GOAL_PLACE =
-  "absolute top-(--tall-y) left-(--tall-x) [--depth:var(--tall-depth)] [--size:calc(var(--show)*var(--depth))] dk:top-(--wide-y) dk:left-(--wide-x) dk:[--depth:var(--wide-depth)]";
+  "absolute top-(--tall-y) left-(--tall-x) [--depth:var(--tall-depth)] [--size:calc(var(--show)*var(--depth))] spread:top-(--wide-y) spread:left-(--wide-x) spread:[--depth:var(--wide-depth)]";
 
 export function Goal({ pair, hot }: { pair: BeachPair; hot: boolean }) {
   const image = PAIR_IMAGES[pair.image].pair;

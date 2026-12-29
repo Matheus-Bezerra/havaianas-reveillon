@@ -83,7 +83,7 @@ export function Fireworks() {
       <div
         ref={stage}
         data-offscreen={inView ? undefined : ""}
-        className="relative h-svh min-h-[38rem] select-none [--ground:80%] [--horizon:47%] [--size:min(43svh,100vw)] data-offscreen:**:[animation-play-state:paused] dk:[--horizon:54%] dk:[--size:52svh]"
+        className="relative h-svh min-h-[38rem] select-none [--ground:80%] [--horizon:47%] [--size:min(43svh,100vw)] data-offscreen:**:[animation-play-state:paused] dk:[--horizon:54%] dk:[--size:52svh] short:min-h-0 short:[--horizon:54%] short:[--size:56svh]"
       >
         <div style={EDGE}>
           <WaveEdge />
@@ -149,7 +149,7 @@ export function Fireworks() {
             <div
               key={id}
               aria-hidden
-              className="pointer-events-none absolute top-(--tall-y) left-(--tall-x) -translate-1/2 dk:top-(--wide-y) dk:left-(--wide-x)"
+              className="pointer-events-none absolute top-(--tall-y) left-(--tall-x) -translate-1/2 spread:top-(--wide-y) spread:left-(--wide-x)"
               style={
                 {
                   "--wide-x": `${wide.x}%`,
@@ -162,14 +162,14 @@ export function Fireworks() {
             >
               <p
                 data-fire="word"
-                className="invisible font-display text-[min(14vw,9svh)] leading-none whitespace-nowrap uppercase [text-shadow:0_0.06em_0_#07162B] dk:text-[min(7.4vw,15svh)]"
+                className="invisible font-display text-[min(14vw,9svh)] leading-none whitespace-nowrap uppercase [text-shadow:0_0.06em_0_#07162B] dk:text-[min(7.4vw,15svh)] short:text-[min(7.4vw,13svh)]"
               >
                 {LABELS[id]}
               </p>
             </div>
           ))}
           <div
-            className={`pointer-events-none absolute inset-x-(--gutter) top-[7%] text-center text-foam transition-[transform,opacity] duration-500 ease-out-expo ${shots > 0 ? "-translate-y-6 opacity-0" : ""}`}
+            className={`pointer-events-none absolute inset-x-(--gutter) top-[7%] text-center text-foam transition-[transform,opacity] duration-500 ease-out-expo short:top-[5%] ${shots > 0 ? "-translate-y-6 opacity-0" : ""}`}
           >
             <h2
               id="fogos-titulo"
@@ -186,14 +186,14 @@ export function Fireworks() {
             aria-disabled={phase !== "night"}
             className={`absolute top-[calc(var(--ground)-var(--size)*0.15)] left-1/2 h-[calc(var(--size)*0.62)] w-[calc(var(--size)*0.8)] -translate-1/2 touch-none rounded-3xl outline-night ${phase === "night" ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"}`}
           />
-          <div className="pointer-events-none absolute inset-x-(--gutter) bottom-4 flex flex-col items-center gap-2 dk:grid dk:grid-cols-[1fr_auto_1fr] dk:items-center">
+          <div className="pointer-events-none absolute inset-x-(--gutter) bottom-4 flex flex-col items-center gap-2 dk:grid dk:grid-cols-[1fr_auto_1fr] dk:items-center short:bottom-2 short:grid short:grid-cols-[1fr_auto_1fr] short:items-center">
             <p
               aria-hidden={!done}
-              className={`font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-none text-night transition-[transform,opacity] duration-500 ease-out-expo dk:col-start-2 dk:row-start-1 ${done ? "" : "translate-y-6 scale-75 opacity-0"}`}
+              className={`font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-none text-night transition-[transform,opacity] duration-500 ease-out-expo dk:col-start-2 dk:row-start-1 short:col-start-2 short:row-start-1 ${done ? "" : "translate-y-6 scale-75 opacity-0"}`}
             >
               {FIREWORKS.closing}
             </p>
-            <div className="flex items-center gap-2 dk:contents">
+            <div className="flex items-center gap-2 dk:contents short:contents">
               <button
                 ref={againButton}
                 type="button"
@@ -204,7 +204,7 @@ export function Fireworks() {
                     ?.querySelector<HTMLElement>("[data-fire=handle]")
                     ?.focus({ preventScroll: true });
                 }}
-                className={`pointer-events-auto min-h-11 rounded-pill bg-night px-4 text-sm font-extrabold whitespace-nowrap text-foam outline-night transition-opacity duration-500 dk:col-start-3 dk:justify-self-end dk:px-6 ${done ? "" : "opacity-0"}`}
+                className={`pointer-events-auto min-h-11 rounded-pill bg-night px-4 text-sm font-extrabold whitespace-nowrap text-foam outline-night transition-opacity duration-500 dk:col-start-3 dk:justify-self-end dk:px-6 short:col-start-3 short:justify-self-end ${done ? "" : "opacity-0"}`}
               >
                 {FIREWORKS.again}
               </button>

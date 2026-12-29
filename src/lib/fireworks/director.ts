@@ -182,7 +182,7 @@ export class FireworksDirector {
     };
     this.unit = size / SCAN_HEIGHT;
     this.origin = { x: ground.offsetLeft, y: ground.offsetTop - size * (1 - BURIED) };
-    this.wide = window.matchMedia(MQ.desktop).matches;
+    this.wide = window.matchMedia(MQ.spread).matches;
     const density = Math.min(window.devicePixelRatio, 2);
     for (const { canvas, ctx } of [this.back, this.front]) {
       canvas.width = Math.round(width * density);

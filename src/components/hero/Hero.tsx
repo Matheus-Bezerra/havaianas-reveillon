@@ -120,11 +120,11 @@ export function Hero() {
           )}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-(--gutter) bottom-7 flex flex-col items-start gap-4 dk:flex-row dk:items-end dk:justify-between">
+        <div className="pointer-events-none absolute inset-x-(--gutter) bottom-7 flex flex-col items-start gap-4 dk:flex-row dk:items-end dk:justify-between short:bottom-3">
           <div aria-live="polite">
             <h1
               data-hero="caption"
-              className="font-display text-[clamp(2.25rem,4.2vw,5rem)] leading-display [--i:2] motion-safe:animate-rise-in"
+              className="font-display text-[clamp(2.25rem,4.2vw,5rem)] leading-display [--i:2] motion-safe:animate-rise-in short:text-2xl"
             >
               {title}
             </h1>

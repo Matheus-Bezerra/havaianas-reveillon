@@ -11,6 +11,7 @@ export const MQ = {
   reduced: "(prefers-reduced-motion: reduce)",
   desktop: "(min-width: 900px)",
   mobile: "(max-width: 899px)",
+  spread: "(min-width: 900px), (orientation: landscape) and (max-height: 500px)",
 } as const;
 
 export { gsap, ScrollTrigger, useGSAP };

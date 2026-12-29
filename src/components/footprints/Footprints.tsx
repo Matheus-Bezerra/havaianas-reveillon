@@ -32,7 +32,7 @@ export function Footprints() {
       className="relative z-10 bg-(--sand) text-night motion-safe:h-[calc(231svh+100lvh)]"
       style={palette}
     >
-      <div className="overflow-clip motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh motion-safe:min-h-[38rem]">
+      <div className="overflow-clip motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh motion-safe:min-h-[38rem] short:motion-safe:min-h-0">
         <div
           data-steps="dusk"
           aria-hidden
@@ -42,7 +42,7 @@ export function Footprints() {
         </div>
         <div
           data-steps="stage"
-          className="relative h-svh min-h-[38rem] [--pair:min(21svh,46vw)] dk:[--pair:min(40svh,23vw)]"
+          className="relative h-svh min-h-[38rem] [--pair:min(21svh,46vw)] dk:[--pair:min(40svh,23vw)] short:min-h-0 short:[--pair:min(34svh,18vw)]"
         >
           <div data-steps="wet" aria-hidden className="absolute inset-0 bg-(--wet) opacity-0" />
           <BarefootShape />
@@ -80,7 +80,7 @@ export function Footprints() {
               return (
                 <li
                   key={id}
-                  className="absolute top-(--tall-y) left-(--tall-x) -translate-1/2 dk:top-(--wide-y) dk:left-(--wide-x)"
+                  className="absolute top-(--tall-y) left-(--tall-x) -translate-1/2 spread:top-(--wide-y) spread:left-(--wide-x)"
                   style={
                     {
                       "--wide-x": `${wide.x}%`,
@@ -102,11 +102,11 @@ export function Footprints() {
                   >
                     <span
                       data-steps="name"
-                      className="font-display text-[min(8.4vw,4.4svh)] leading-none dk:text-[min(4vw,7svh)]"
+                      className="font-display text-[min(8.4vw,4.4svh)] leading-none dk:text-[min(4vw,7svh)] short:text-[7svh]"
                     >
                       {label}
                     </span>
-                    <span className="my-1 flex h-(--pair) items-center dk:my-3">
+                    <span className="my-1 flex h-(--pair) items-center dk:my-3 short:my-1">
                       <span
                         data-steps="spot"
                         className="block"
@@ -125,7 +125,7 @@ export function Footprints() {
                     </span>
                     <span
                       data-steps="open"
-                      className="flex min-h-10 items-center gap-2 rounded-pill bg-night px-5 text-sm font-extrabold whitespace-nowrap text-foam dk:min-h-12 dk:px-6 dk:text-base"
+                      className="flex min-h-10 items-center gap-2 rounded-pill bg-night px-5 text-sm font-extrabold whitespace-nowrap text-foam dk:min-h-12 dk:px-6 dk:text-base short:min-h-11 short:text-sm"
                     >
                       {AUDIENCE.open}
                       <span aria-hidden>↗</span>

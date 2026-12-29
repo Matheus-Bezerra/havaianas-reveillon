@@ -14,7 +14,7 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
     <article
       data-walk="slide"
       aria-label={wish.label}
-      className={`relative h-lvh min-h-[30rem] overflow-hidden bg-(--slide) text-(--ink) motion-safe:absolute motion-safe:inset-0 ${
+      className={`relative h-lvh min-h-[30rem] overflow-hidden bg-(--slide) text-(--ink) motion-safe:absolute motion-safe:inset-0 short:min-h-0 ${
         first ? "" : "motion-safe:invisible"
       }`}
       style={{ "--slide": bg, "--ink": fg } as CSSProperties}
@@ -29,7 +29,7 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
         </p>
         <h3
           data-walk="text"
-          className="absolute inset-x-0 top-[13%] text-center font-display text-[min(15vw,20svh)] leading-[0.9] uppercase"
+          className="absolute inset-x-0 top-[13%] text-center font-display text-[min(15vw,20svh)] leading-[0.9] uppercase short:text-[min(12vw,17svh)]"
         >
           {wish.label}
         </h3>
@@ -39,7 +39,7 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
         >
           <div
             data-walk="pair"
-            className="relative h-[min(42svh,66vw)] -rotate-7 will-change-transform dk:h-[42svh]"
+            className="relative h-[min(42svh,66vw)] -rotate-7 will-change-transform dk:h-[42svh] short:h-[34svh]"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
             {FEET.map((clipPath) => (
