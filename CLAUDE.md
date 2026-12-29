@@ -20,7 +20,7 @@ Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos ante
 - Monster: clicar na lata, seletor de 4 latas, "Raio-X" de números, palavra gigante em contorno, catálogo em faixas.
 - Bauducco: laço que se puxa, panettone que se parte, fita arrastável, scroll horizontal com a massa, mesa de produtos, cartão em PNG.
 Aqui as mecânicas novas são: a chinelada que desvira o chinelo em 3D, os pares que saem andando, um desejo por tela, pegadas na areia que levam ao par de cada público,
-tira que vira estilingue de fogos e pares fincados na areia.
+tira que vira estilingue de fogos, pares fincados na areia e, no rodapé, o revezamento de chinelos que se desviram.
 
 ## Decisões fixas
 - Sem som nenhum, nem botão de som.

@@ -23,7 +23,7 @@ Um chinelo virado que todo brasileiro quer desvirar. O gesto vira o ano: ANO VEL
 ## Operating Context
 
 O visitante chega pelo reel, desvira o chinelo, passa pelos pares andando, um desejo por tela, vê os pares na praia de dia, segue as
-pegadas na areia até o par de cada público, lança os 4 desejos em fogos com o estilingue de chinelo e segue para o site oficial. Sem som.
+pegadas na areia até o par de cada público, lança os 4 desejos em fogos com o estilingue de chinelo, chega ao rodapé, onde os chinelos se desviram sozinhos, e segue para o site oficial. Sem som.
 
 ## Capabilities and Constraints
 
