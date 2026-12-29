@@ -6,9 +6,9 @@ import { layTrail, type Print } from "@/lib/footprints/trail";
 import { gsap, MQ, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const { clamp } = gsap.utils;
-const WALK = { every: 0.137, lasts: 0.343 } as const;
-const LAND = 0.08;
-const WAVE = { from: 0.775, to: 0.985, turn: 0.5 } as const;
+const WALK = { every: 0.1235, lasts: 0.31 } as const;
+const LAND = 0.072;
+const WAVE = { at: 0.694, seconds: 1.5, back: 0.9, turn: 0.5 } as const;
 const PRESS = 0.12;
 
 const popOut = gsap.parseEase("back.out(2)");
@@ -48,6 +48,8 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
       mm.add({ motion: MQ.motion, reduced: MQ.reduced, desktop: MQ.desktop }, (context) => {
         const { motion, desktop } = context.conditions as Record<string, boolean>;
         const state = { progress: motion ? 0 : 1 };
+        const sea = { tide: 0 };
+        let flooded = false;
 
         const measure = () => {
           const box = stage.getBoundingClientRect();
@@ -79,7 +81,7 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
 
         const render = () => {
           const at = state.progress;
-          const tide = share(at, WAVE.from, WAVE.to);
+          const { tide } = sea;
           const washed = motion && tide >= WAVE.turn;
           const rise = tide < WAVE.turn ? tide / WAVE.turn : (1 - tide) / (1 - WAVE.turn);
           walkers.forEach(({ link, prints, pair, name, open, trail }, i) => {
@@ -108,16 +110,31 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
             pair.style.transform = `translateY(${float * 10}px) scale(${1.5 - 0.5 * drop}) rotate(${(1 - drop) * 14 + float * 4}deg)`;
             name.style.opacity = `${clamp(0, 1, land * 2)}`;
             name.style.transform = `translateY(${(1 - drop) * 60}%)`;
-            const shown = share(tide, 0.62 + i * 0.06, 0.82 + i * 0.06);
+            const shown = share(tide, 0.3 + i * 0.04, 0.46 + i * 0.04);
             open.style.opacity = `${shown}`;
             open.style.transform = `scale(${0.7 + 0.3 * popOut(shown)})`;
             link.style.pointerEvents = land > 0.5 ? "" : "none";
           });
           if (!motion) return;
-          dusk.style.opacity = `${share(at, 0.1, 0.95)}`;
+          dusk.style.opacity = `${share(at, 0.1, 0.79)}`;
           wave.style.visibility = tide > 0 && tide < 1 ? "visible" : "hidden";
           wave.style.transform = `translate3d(0,${(glide(rise) - 1) * 100}%,0)`;
           wet.style.opacity = washed ? `${rise * 0.5}` : "0";
+        };
+
+        const advance = () => {
+          const reached = state.progress >= WAVE.at;
+          if (reached !== flooded) {
+            flooded = reached;
+            gsap.to(sea, {
+              tide: reached ? 1 : 0,
+              duration: reached ? WAVE.seconds : WAVE.back,
+              ease: "none",
+              overwrite: true,
+              onUpdate: render,
+            });
+          }
+          render();
         };
 
         const refresh = () => {
@@ -135,7 +152,7 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
         const tween = gsap.to(state, {
           progress: 1,
           ease: "none",
-          onUpdate: render,
+          onUpdate: advance,
           scrollTrigger: {
             trigger: section,
             start: "top 30%",
@@ -148,6 +165,7 @@ export function useFootprintMotion(root: RefObject<HTMLElement | null>) {
 
         return () => {
           trigger.current = null;
+          gsap.killTweensOf(sea);
           [
             dusk,
             wave,

@@ -28,7 +28,7 @@ export function Footprints() {
       ref={root}
       id={AUDIENCE.id}
       aria-labelledby="publicos-titulo"
-      className="relative z-10 bg-(--sand) text-night motion-safe:h-[calc(206svh+100lvh)]"
+      className="relative z-10 bg-(--sand) text-night motion-safe:h-[calc(231svh+100lvh)]"
       style={palette}
     >
       <div className="overflow-clip motion-safe:sticky motion-safe:top-0 motion-safe:h-lvh motion-safe:min-h-[38rem]">
