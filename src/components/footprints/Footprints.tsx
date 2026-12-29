@@ -80,7 +80,7 @@ export function Footprints() {
               return (
                 <li
                   key={id}
-                  className="absolute top-(--tall-y) left-(--tall-x) -translate-1/2 spread:top-(--wide-y) spread:left-(--wide-x)"
+                  className="absolute top-(--tall-y) left-(--tall-x) w-max -translate-1/2 spread:top-(--wide-y) spread:left-(--wide-x)"
                   style={
                     {
                       "--wide-x": `${wide.x}%`,
@@ -125,7 +125,7 @@ export function Footprints() {
                     </span>
                     <span
                       data-steps="open"
-                      className="flex min-h-10 items-center gap-2 rounded-pill bg-night px-5 text-sm font-extrabold whitespace-nowrap text-foam dk:min-h-12 dk:px-6 dk:text-base short:min-h-11 short:text-sm"
+                      className="flex min-h-10 max-w-[42vw] items-center justify-center gap-2 rounded-3xl bg-night px-[min(1.25rem,4vw)] py-1 text-center text-sm font-extrabold text-foam dk:min-h-12 dk:px-6 dk:text-base short:min-h-11 short:max-w-[22vw] short:text-sm"
                     >
                       {AUDIENCE.open}
                       <span aria-hidden>↗</span>
