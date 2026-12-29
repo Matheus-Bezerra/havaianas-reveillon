@@ -53,7 +53,10 @@ export function useWalkMotion(
             const distance = i - at;
             const hidden = Math.abs(distance) >= 1;
             element.style.visibility = hidden ? "hidden" : "visible";
-            if (hidden) return;
+            if (hidden) {
+              element.style.clipPath = "inset(100%)";
+              return;
+            }
             const cover = clamp(0, 1, distance) * 100;
             element.style.clipPath = sideways ? `inset(0 0 0 ${cover}%)` : `inset(${cover}% 0 0 0)`;
             const drift = distance * size.travel * (distance > 0 ? 1 : 0.35);

@@ -12,6 +12,7 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useWebGL } from "@/hooks/useWebGL";
 import { createActor } from "@/lib/hero/actor";
 import { HeroDirector } from "@/lib/hero/director";
+import { FULL_SCREEN, LIGHT_SCREEN, lightTexture } from "@/lib/slipper/textures";
 import { themeStyle } from "@/lib/theme";
 import { Backdrop, SIDE_THEMES } from "./Backdrop";
 import { FlyingSlippers } from "./FlyingSlippers";
@@ -38,7 +39,9 @@ export function Hero() {
   const { title, scene } = HERO[side];
 
   for (const texture of Object.values(SLIPPER_SCAN.textures)) {
-    preload(texture, { as: "image", crossOrigin: "anonymous" });
+    const shared = { as: "image", crossOrigin: "anonymous" } as const;
+    preload(texture, { ...shared, media: FULL_SCREEN });
+    preload(lightTexture(texture), { ...shared, media: LIGHT_SCREEN });
   }
 
   useEffect(() => {
@@ -117,11 +120,11 @@ export function Hero() {
           )}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-(--gutter) bottom-7 flex flex-col items-start gap-4 dk:flex-row dk:items-end dk:justify-between">
+        <div className="pointer-events-none absolute inset-x-(--gutter) bottom-7 flex flex-col items-start gap-4 dk:flex-row dk:items-end dk:justify-between short:bottom-3">
           <div aria-live="polite">
             <h1
               data-hero="caption"
-              className="font-display text-[clamp(2.25rem,4.2vw,5rem)] leading-display [--i:2] motion-safe:animate-rise-in"
+              className="font-display text-[clamp(2.25rem,4.2vw,5rem)] leading-display [--i:2] motion-safe:animate-rise-in short:text-2xl"
             >
               {title}
             </h1>

@@ -19,7 +19,7 @@ export function goalPlace({ wide, tall }: BeachPair): CSSProperties {
 }
 
 export const GOAL_PLACE =
-  "absolute top-(--tall-y) left-(--tall-x) [--depth:var(--tall-depth)] [--size:calc(var(--show)*var(--depth))] dk:top-(--wide-y) dk:left-(--wide-x) dk:[--depth:var(--wide-depth)]";
+  "absolute top-(--tall-y) left-(--tall-x) [--depth:var(--tall-depth)] [--size:calc(var(--show)*var(--depth))] spread:top-(--wide-y) spread:left-(--wide-x) spread:[--depth:var(--wide-depth)]";
 
 export function Goal({ pair, hot }: { pair: BeachPair; hot: boolean }) {
   const image = PAIR_IMAGES[pair.image].pair;
@@ -79,14 +79,18 @@ export function Goal({ pair, hot }: { pair: BeachPair; hot: boolean }) {
               }}
             >
               <div className="absolute inset-0 overflow-hidden backface-hidden">
-                <Image
-                  {...image}
-                  alt=""
-                  draggable={false}
-                  sizes="(min-width: 900px) 40vh, 62vw"
-                  className="h-full w-[200%] max-w-none"
+                <div
+                  className="relative h-full w-[200%]"
                   style={{ marginLeft: i === 0 ? 0 : "-100%" }}
-                />
+                >
+                  <Image
+                    src={image.src}
+                    alt=""
+                    fill
+                    draggable={false}
+                    sizes="(min-width: 900px) 40vh, 62vw"
+                  />
+                </div>
               </div>
               <div
                 className="absolute inset-0 backface-hidden"

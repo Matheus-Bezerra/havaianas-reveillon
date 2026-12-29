@@ -19,8 +19,8 @@ Cada projeto apresenta uma INOVAÇÃO. Não repetir mecânicas dos projetos ante
 - Vero Latte: caixa que abre no scroll, padrão de picolés.
 - Monster: clicar na lata, seletor de 4 latas, "Raio-X" de números, palavra gigante em contorno, catálogo em faixas.
 - Bauducco: laço que se puxa, panettone que se parte, fita arrastável, scroll horizontal com a massa, mesa de produtos, cartão em PNG.
-Aqui as mecânicas novas são: a chinelada que desvira o chinelo em 3D, os pares que saem andando, um desejo por tela, pular 7 ondas que escrevem ANO NOVO,
-tira que vira estilingue de fogos e pares fincados na areia.
+Aqui as mecânicas novas são: a chinelada que desvira o chinelo em 3D, os pares que saem andando, um desejo por tela, pegadas na areia que levam ao par de cada público,
+tira que vira estilingue de fogos, pares fincados na areia e, no rodapé, o revezamento de chinelos que se desviram.
 
 ## Decisões fixas
 - Sem som nenhum, nem botão de som.
@@ -60,8 +60,7 @@ Three.js (fixo em 0.182.0: da 0.183 em diante o React Three Fiber gera aviso no 
 
 ## Código
 - Tema por seção via variáveis CSS (--bg, --bg2, --fg, --accent, --on).
-- No DOM, animar só transform, opacity e clip-path. No 3D, uma cena e um canvas (a água da F7 é a exceção: um
-  segundo canvas leve); pausar quando sair da tela.
+- No DOM, animar só transform, opacity e clip-path. No 3D, uma cena e um canvas; pausar quando sair da tela.
 - Respeitar prefers-reduced-motion. Sem WebGL, cenas paradas com todo o conteúdo.
 - Server Components por padrão; "use client" só onde há interação, scroll, GSAP ou 3D.
 - Lenis integrado ao ScrollTrigger (lenis.on("scroll", ScrollTrigger.update) + gsap.ticker).

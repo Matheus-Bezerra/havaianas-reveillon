@@ -281,10 +281,22 @@ function normalsFromLight(detail, width, height, strength) {
 }
 
 async function saveTexture(name, data, width, height, quality) {
-  await sharp(data, { raw: { width, height, channels: 3 } })
-    .resize({ ...TEXTURE, fit: "fill", kernel: "lanczos3" })
-    .webp({ quality, effort: 5 })
-    .toFile(path.join(OUT_DIR, `${name}.webp`));
+  const sizes = [
+    { folder: OUT_DIR, scale: 1 },
+    { folder: path.join(OUT_DIR, "leve"), scale: 0.5 },
+  ];
+  for (const { folder, scale } of sizes) {
+    await mkdir(folder, { recursive: true });
+    await sharp(data, { raw: { width, height, channels: 3 } })
+      .resize({
+        width: TEXTURE.width * scale,
+        height: TEXTURE.height * scale,
+        fit: "fill",
+        kernel: "lanczos3",
+      })
+      .webp({ quality, effort: 5 })
+      .toFile(path.join(folder, `${name}.webp`));
+  }
   return `/img/chinelo/3d/${name}.webp`;
 }
 

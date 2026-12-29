@@ -1,5 +1,6 @@
 import { SLIPPER_SCAN } from "@/data/slipper-scan";
 import type { StrapStation } from "@/data/types";
+import { screenTexture } from "@/lib/slipper/textures";
 
 export type Point = { x: number; y: number };
 
@@ -111,7 +112,7 @@ export class Strap {
       onReady();
     };
     image.crossOrigin = "anonymous";
-    image.src = SLIPPER_SCAN.textures.strap;
+    image.src = screenTexture("strap");
   }
 
   draw(

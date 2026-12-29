@@ -10,5 +10,5 @@ export const IMAGES_DATA = path.join(ROOT, "src/data/images.ts");
 export const SLIPPER_DATA = path.join(ROOT, "src/data/slipper-scan.ts");
 
 export function originalPath(product) {
-  return path.join(PRODUCTS_DIR, `${product.id}${path.extname(product.url)}`);
+  return path.join(PRODUCTS_DIR, `${product.id}${product.extension ?? path.extname(product.url)}`);
 }

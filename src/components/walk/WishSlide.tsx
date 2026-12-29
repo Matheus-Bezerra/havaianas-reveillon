@@ -6,7 +6,9 @@ import { WALK, WALK_COLORS } from "@/data/walk";
 
 const FEET = ["inset(0 50% 0 0)", "inset(0 0 0 50%)"] as const;
 
-export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
+type WishSlideProps = { wish: Wish; first: boolean; onFocus: () => void };
+
+export function WishSlide({ wish, first, onFocus }: WishSlideProps) {
   const { bg, fg } = WALK_COLORS[wish.id];
   const image = PAIR_IMAGES[wish.image].pair;
 
@@ -14,8 +16,8 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
     <article
       data-walk="slide"
       aria-label={wish.label}
-      className={`relative h-lvh min-h-[30rem] overflow-hidden bg-(--slide) text-(--ink) motion-safe:absolute motion-safe:inset-0 ${
-        first ? "" : "motion-safe:invisible"
+      className={`relative h-lvh min-h-[30rem] overflow-clip bg-(--slide) text-(--ink) motion-safe:absolute motion-safe:inset-0 short:min-h-0 ${
+        first ? "" : "motion-safe:invisible motion-safe:[clip-path:inset(100%)]"
       }`}
       style={{ "--slide": bg, "--ink": fg } as CSSProperties}
     >
@@ -29,7 +31,7 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
         </p>
         <h3
           data-walk="text"
-          className="absolute inset-x-0 top-[13%] text-center font-display text-[min(15vw,20svh)] leading-[0.9] uppercase"
+          className="absolute inset-x-0 top-[13%] text-center font-display text-[min(15vw,20svh)] leading-[0.9] uppercase short:text-[min(12vw,17svh)]"
         >
           {wish.label}
         </h3>
@@ -39,7 +41,7 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
         >
           <div
             data-walk="pair"
-            className="relative h-[min(42svh,66vw)] -rotate-7 will-change-transform dk:h-[42svh]"
+            className="relative h-[min(42svh,66vw)] -rotate-7 will-change-transform dk:h-[42svh] short:h-[34svh]"
             style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
             {FEET.map((clipPath) => (
@@ -72,8 +74,11 @@ export function WishSlide({ wish, first }: { wish: Wish; first: boolean }) {
             href={wish.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${WALK.buy}: ${wish.product} ${wish.colorName}, ${WALK.buyNote}`}
-            className="flex min-h-12 items-center gap-2 rounded-pill bg-(--ink) px-7 py-3 font-extrabold text-(--slide) outline-(--ink) transition-transform duration-300 ease-out-expo active:scale-95 hover-mouse:hover:scale-105"
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) onFocus();
+            }}
+            aria-label={`${wish.label}. ${WALK.buy}: ${wish.product} ${wish.colorName}, ${WALK.buyNote}`}
+            className="visible flex min-h-12 items-center gap-2 rounded-pill bg-(--ink) px-7 py-3 font-extrabold text-(--slide) outline-(--ink) transition-transform duration-300 ease-out-expo active:scale-95 hover-mouse:hover:scale-105"
           >
             {WALK.buy}
             <span aria-hidden>↗</span>

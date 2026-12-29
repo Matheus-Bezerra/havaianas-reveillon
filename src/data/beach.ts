@@ -8,7 +8,7 @@ export const BEACH = {
   shortcut: "Todos os pares",
   goal: "GOL!",
   kick: "Chutar no par",
-  close: "Fincar de volta",
+  close: "Voltar pra areia",
   buy: "Quero a minha",
   buyNote: "abre o site oficial em outra aba",
   more: { label: "Ver mais no site oficial", href: OFFICIAL.originals },

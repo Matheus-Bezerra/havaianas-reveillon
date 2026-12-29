@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
-import { PRODUCTS } from "./images-manifest.mjs";
+import { AUDIENCE_PRODUCTS, PRODUCTS } from "./images-manifest.mjs";
 import { CREDITS, originalPath, PRODUCTS_DIR } from "./images.mjs";
 
 const USER_AGENT = "concept-portfolio-image-fetch/1.0";
@@ -25,12 +25,12 @@ async function download(product) {
 await mkdir(PRODUCTS_DIR, { recursive: true });
 
 const rows = [];
-for (const [index, product] of PRODUCTS.entries()) {
+for (const [index, product] of [...PRODUCTS, ...AUDIENCE_PRODUCTS].entries()) {
   if (index > 0) await sleep(DELAY_MS);
-  await download(product);
+  if (product.url) await download(product);
   const { width, height } = await sharp(originalPath(product)).metadata();
   rows.push(
-    `| ${product.id} | ${product.name} | ${product.color} | ${product.page} | ${product.url} | ${width}×${height} | ${today} |`,
+    `| ${product.id} | ${product.name} | ${product.color} | ${product.page} | ${product.url ?? "arquivo enviado por Matheus"} | ${width}×${height} | ${today} |`,
   );
   console.log(`✓ ${product.id} (${width}×${height})`);
 }

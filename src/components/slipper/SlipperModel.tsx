@@ -1,22 +1,23 @@
 "use client";
 
 import { useLoader } from "@react-three/fiber";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { TextureLoader, Vector2, type BufferGeometry } from "three";
 import { SLIPPER_SCAN } from "@/data/slipper-scan";
 import type { Rubber } from "@/lib/slipper/rubber";
 import { buildSole } from "@/lib/slipper/sole";
 import { buildStrap } from "@/lib/slipper/strap";
+import { screenTexture } from "@/lib/slipper/textures";
 
-const { textures, colors } = SLIPPER_SCAN;
-const TEXTURE_URLS = [
-  textures.footbed,
-  textures.footbedNormal,
-  textures.sole,
-  textures.soleNormal,
-  textures.strap,
-  textures.strapNormal,
-];
+const { colors } = SLIPPER_SCAN;
+const TEXTURES = [
+  "footbed",
+  "footbedNormal",
+  "sole",
+  "soleNormal",
+  "strap",
+  "strapNormal",
+] as const;
 const ANISOTROPY = 8;
 const FOOTBED_RELIEF = new Vector2(0.5, 0.5);
 const SOLE_RELIEF = new Vector2(0.7, 0.7);
@@ -34,9 +35,10 @@ function slipperGeometries() {
 }
 
 export function SlipperModel({ rubber }: { rubber: Rubber }) {
+  const [sources] = useState(() => TEXTURES.map(screenTexture));
   const [footbed, footbedNormal, sole, soleNormal, strap, strapNormal] = useLoader(
     TextureLoader,
-    TEXTURE_URLS,
+    sources,
   );
   const geometries = useMemo(() => slipperGeometries(), []);
   useEffect(
